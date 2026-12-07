@@ -1,2 +1,4 @@
-.DS_Store
-.wakatime-project
+# Godot 4+ specific ignores
+.godot/
+/android/
+addons/
