@@ -7,6 +7,7 @@ var operationNumber: int
 var operation: String
 const operationType = ["+", "-", "x", "/"]
 var answer: int
+
 var numberGenerator = RandomNumberGenerator.new()
 var operationGenerator = RandomNumberGenerator.new()
 
@@ -16,7 +17,6 @@ func _ready() -> void:
 	#_generate_question_1() 
 	#_generate_question_2() 
 	_generate_question_3() 
-
 	print(question)
 	
 	
@@ -61,8 +61,7 @@ func _generate_question_3():
 	answer = n2
 	
 	question = str(nominator) + " / " + str(denominator)
-
-
+	
 	
 func _answer_confirmed(playerAnswerStr: String) -> void:
 	var playerAnswer = int(playerAnswerStr)
@@ -71,8 +70,8 @@ func _answer_confirmed(playerAnswerStr: String) -> void:
 		_correct()
 	else:
 		_incorrect()
-
-
+	
+	
 func _correct():
 	Global.correct += 1
 	print("CORRECT! " + str(Global.correct) + "/" +str(Global.correct+Global.incorrect))
