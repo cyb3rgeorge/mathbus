@@ -3,7 +3,6 @@ extends Node2D
 @onready var questionBox: Label = $QuestionBox
 @onready var answerBox: LineEdit = $AnswerBox
 
-
 var question: String
 var n1: int
 var n2: int
@@ -19,8 +18,8 @@ var operationGenerator = RandomNumberGenerator.new()
 func _ready() -> void:
 	answerBox.text_submitted.connect(_answer_confirmed)
 	#_generate_question_1() 
-	#_generate_question_2() 
-	_generate_question_3() 
+	_generate_question_2() 
+	#_generate_question_3() 
 	
 	
 # Type 1 Question (additon or substraction between two integers)
@@ -41,6 +40,9 @@ func _generate_question_1():
 	
 	question = str(n1) + " " + operation + " " + str(n2)
 	questionBox.text = question
+	print("--------")
+	print("Q: ", question)
+	print("A: ", answer)
 	
 # Type 2 Question (multiplication between two integers)
 func _generate_question_2():
@@ -51,6 +53,9 @@ func _generate_question_2():
 	
 	question = str(n1) + " x " + str(n2)
 	questionBox.text = question
+	print("--------")
+	print("Q: ", question)
+	print("A: ", answer)
 	
 # Type 3 Question (division between two integers returning an integer)
 func _generate_question_3():
@@ -65,12 +70,12 @@ func _generate_question_3():
 		question = str(numerator) + " / " + str(denominator)
 		questionBox.text = question
 		print("--------")
-		print(question)
-		print(answer)
+		print("Q: ", question)
+		print("A: ", answer)
 	else:
 		print("--------")
-		print(question)
-		print(answer)
+		print("Q: ", question)
+		print("A: ", answer)
 		print("DENOMINATOR = 0 // REROLL")
 		_generate_question_3() #Regenerate question
 	
