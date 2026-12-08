@@ -21,8 +21,6 @@ func _ready() -> void:
 	#_generate_question_1() 
 	#_generate_question_2() 
 	_generate_question_3() 
-	print(question)
-	print(answer)
 	
 	
 # Type 1 Question (additon or substraction between two integers)
@@ -64,12 +62,18 @@ func _generate_question_3():
 	
 	if denominator != 0:
 		answer = numerator / denominator
+		question = str(numerator) + " / " + str(denominator)
+		questionBox.text = question
+		print("--------")
+		print(question)
+		print(answer)
 	else:
+		print("--------")
+		print(question)
+		print(answer)
 		print("DENOMINATOR = 0 // REROLL")
-		_generate_question_3() # Regenerate question
+		_generate_question_3() #Regenerate question
 	
-	question = str(numerator) + " / " + str(denominator)
-	questionBox.text = question
 	
 	
 func _answer_confirmed(playerAnswerStr: String) -> void:
