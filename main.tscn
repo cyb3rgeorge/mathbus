@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmnq0xaqnlh0x" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bf7oip8gflf61" path="res://camera_2d.gd" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cg6eedc60g5fr" path="res://paperPlaceholder.png" id="3_h2yge"]
 
 [node name="Node2D" type="Node2D" unique_id=809278188]
 script = ExtResource("1_ig7tw")
@@ -10,15 +11,33 @@ script = ExtResource("1_ig7tw")
 position = Vector2(576, 324)
 script = ExtResource("2_0xm2m")
 
+[node name="Paper" type="Sprite2D" parent="." unique_id=1334860328]
+position = Vector2(575, 325)
+scale = Vector2(41.06251, 51.062496)
+texture = ExtResource("3_h2yge")
+
+[node name="QuestionBox" type="Label" parent="." unique_id=311711365]
+offset_left = 484.0
+offset_top = 214.0
+offset_right = 692.0
+offset_bottom = 288.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Question"
+
 [node name="AnswerBox" type="LineEdit" parent="." unique_id=1007438158]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 522.0
-offset_top = 388.0
-offset_right = 633.0
-offset_bottom = 419.0
+offset_left = 520.0
+offset_top = 410.0
+offset_right = 631.0
+offset_bottom = 441.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="Timer" type="Timer" parent="." unique_id=1804228943]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="Camera2D" method="_on_timer_timeout"]

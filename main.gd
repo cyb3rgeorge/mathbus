@@ -1,8 +1,12 @@
 extends Node2D
 
+@onready var questionBox: Label = $QuestionBox
 @onready var answerBox: LineEdit = $AnswerBox
 
+
 var question: String
+var n1: int
+var n2: int
 var operationNumber: int
 var operation: String
 const operationType = ["+", "-", "x", "/"]
@@ -18,12 +22,13 @@ func _ready() -> void:
 	#_generate_question_2() 
 	_generate_question_3() 
 	print(question)
+	print(answer)
 	
 	
 # Type 1 Question (additon or substraction between two integers)
 func _generate_question_1():
-	var n1 = numberGenerator.randi_range(-99, 99)
-	var n2 = numberGenerator.randi_range(-99, 99)
+	n1 = numberGenerator.randi_range(-99, 99)
+	n2 = numberGenerator.randi_range(-99, 99)
 	if n1 == 0 or n2 == 0:
 		_generate_question_1()
 		
@@ -37,35 +42,39 @@ func _generate_question_1():
 		answer = n1 - n2
 	
 	question = str(n1) + " " + operation + " " + str(n2)
+	questionBox.text = question
 	
 # Type 2 Question (multiplication between two integers)
 func _generate_question_2():
-	var n1 = numberGenerator.randi_range(-12, 12)
-	var n2 = numberGenerator.randi_range(-12, 12)
+	n1 = numberGenerator.randi_range(-12, 12)
+	n2 = numberGenerator.randi_range(-12, 12)
 	
 	answer = n1 * n2
 	
 	question = str(n1) + " x " + str(n2)
+	questionBox.text = question
 	
 # Type 3 Question (division between two integers returning an integer)
 func _generate_question_3():
-	var n1 = numberGenerator.randi_range(-12, 12)
-	var n2 = numberGenerator.randi_range(-12, 12)
+	n1 = numberGenerator.randi_range(-12, 12)
+	n2 = numberGenerator.randi_range(-12, 12)
 	
-	var nominator = n1 * n2
-	var denominator = n1
+	var numerator = n1 * n2 # Make the product of the two values the numerator
+	var denominator = n1 # Make the 1st factor the denominator
 	
-	if denominator == 0:
-		_generate_question_3()
+	if denominator != 0:
+		answer = numerator / denominator
+	else:
+		print("DENOMINATOR = 0 // REROLL")
+		_generate_question_3() # Regenerate question
 	
-	answer = n2
-	
-	question = str(nominator) + " / " + str(denominator)
+	question = str(numerator) + " / " + str(denominator)
+	questionBox.text = question
 	
 	
 func _answer_confirmed(playerAnswerStr: String) -> void:
 	var playerAnswer = int(playerAnswerStr)
-	print(playerAnswer)
+	#print(playerAnswer)
 	if answer == playerAnswer:
 		_correct()
 	else:

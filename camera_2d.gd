@@ -1,9 +1,11 @@
 extends Camera2D
 
-@export var decay: float = 0.1
+@export var decay: float = 0.5
 @export var max_offset: Vector2 = Vector2(1000, 700)
 @export var max_roll: float = 100.0
 @export var follow_node: Node2D
+
+var numberGenerator = RandomNumberGenerator.new()
 
 var trauma: float = 0.0
 var trauma_power: int = 2
@@ -11,10 +13,16 @@ var trauma_power: int = 2
 
 func _ready() -> void:
 	randomize()
+	_on_timer_timeout()
 	
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
+func _on_timer_timeout() -> void:
+	var randomEvent: float = numberGenerator.randf_range(0.0, 1.0)
+	if randomEvent >= 0.5:
 		add_trauma(5.0)
+	
+#func _input(event: InputEvent) -> void:
+	#if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
+		#add_trauma(5.0)
 
 func _process(delta: float) -> void:
 	if follow_node:
