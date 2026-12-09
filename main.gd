@@ -5,10 +5,11 @@ extends Control
 @onready var shakeTimer: Timer = $ShakeTimer
 @onready var questionBox: Label = $QuestionBox
 @onready var answerBox: LineEdit = $AnswerBox
-@onready var countdown: Label = $Countdown
+@onready var countdown: Label = $CanvasLayer/Countdown
 
 var timer: int = 10 # Supposed to be 60 but set to 10 for dev
 
+var D_Summary_scene = preload("res://D_Summary.tscn")
 var question: String
 var answer: int
 var previousQuestion: String
@@ -122,4 +123,5 @@ func _on_countdown_timer_timeout() -> void:
 	countdown.text = str(timer)
 	if timer <= 0:
 		print("DAY COMPLETE")
+		get_tree().change_scene_to_packed(D_Summary_scene)
 		Global.day += 1

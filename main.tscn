@@ -29,6 +29,7 @@ grow_vertical = 2
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1107531636]
 position = Vector2(576, 324)
 script = ExtResource("2_0xm2m")
+metadata/_edit_group_ = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1334084118]
 layout_mode = 1
@@ -133,15 +134,16 @@ alignment = 1
 [node name="CountdownTimer" type="Timer" parent="." unique_id=200580007]
 autostart = true
 
-[node name="Countdown" type="Label" parent="." unique_id=847588551]
-layout_mode = 1
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1247426692]
+
+[node name="Countdown" type="Label" parent="CanvasLayer" unique_id=847588551]
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 64.0
-offset_top = 44.0
-offset_right = -844.0
-offset_bottom = -429.0
+offset_left = -464.0
+offset_top = -289.0
+offset_right = -318.0
+offset_bottom = -114.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 128
 text = "60"
