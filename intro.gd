@@ -8,6 +8,9 @@ var latest_char: int
 var player_name: String
 
 func _ready() -> void:
+	$AnimationPlayer.play("transition")
+	await $AnimationPlayer.animation_finished
+	$Transition.hide()
 	await show_text($Dialogue, "What's your name?", 10.0)
 	await get_tree().create_timer(0.7).timeout
 	$VBoxContainer.show()
@@ -18,8 +21,10 @@ func _ready() -> void:
 	$VBoxContainer/Button.hide()
 	player_name = $VBoxContainer/Input.text
 
-	await show_text($Dialogue, """I'm {name}, and I'm going on the bus right now.""".format({"name": player_name}),10.0)
-	await get_tree().create_timer(1.0).timeout
+	await show_text($Dialogue, """holly crap ...  i have my math homework. . .""", 12.0)
+	await get_tree().create_timer(2.0).timeout
+	await show_text($Dialogue, """even worse. . . i have to do it on the BUS""", 8.0)
+	
 
 
 func _unhandled_input(event: InputEvent) -> void:

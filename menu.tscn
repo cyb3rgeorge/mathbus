@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://6vcfn6715vrb"]
+
+[ext_resource type="Script" uid="uid://chvugpmxedb63" path="res://menu.gd" id="1_l48gv"]
+[ext_resource type="Texture2D" uid="uid://bxca2fbb44qvv" path="res://mainmenu.png" id="1_ytr4m"]
+[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://Font-Regular.ttf" id="2_l48gv"]
+[ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://button.tres" id="3_ecwwl"]
+[ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://pressed.tres" id="4_kk3ma"]
+[ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://hover.tres" id="5_nrnbx"]
+
+[sub_resource type="Animation" id="Animation_l48gv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-103, -61)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Transition:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ecwwl"]
+resource_name = "bg_moving"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.26666668, 0.56666666, 0.9, 1.2, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-103, -61), Vector2(-99, -74), Vector2(-93.00001, -67), Vector2(-101.00001, -56), Vector2(-112, -71), Vector2(-103, -61)]
+}
+
+[sub_resource type="Animation" id="Animation_kk3ma"]
+resource_name = "transition"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kk3ma"]
+_data = {
+&"RESET": SubResource("Animation_l48gv"),
+&"bg_moving": SubResource("Animation_ecwwl"),
+&"transition": SubResource("Animation_kk3ma")
+}
+
+[node name="Menu" type="Control" unique_id=455500655]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l48gv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1871358374]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1263249401]
+layout_mode = 0
+offset_left = -103.0
+offset_top = -61.0
+offset_right = 1049.0
+offset_bottom = 587.0
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("1_ytr4m")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=207792362]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+
+[node name="Title" type="Label" parent="VBoxContainer" unique_id=1175858584]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_l48gv")
+theme_override_font_sizes/font_size = 150
+text = "Math Bus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=2107205523]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Play" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=429094638]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_l48gv")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = ExtResource("3_ecwwl")
+theme_override_styles/pressed = ExtResource("4_kk3ma")
+theme_override_styles/hover = ExtResource("5_nrnbx")
+text = "Play"
+
+[node name="Settings" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=951906450]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_l48gv")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = ExtResource("3_ecwwl")
+theme_override_styles/pressed = ExtResource("4_kk3ma")
+theme_override_styles/hover = ExtResource("5_nrnbx")
+text = "Settings"
+
+[node name="Credit" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1917422771]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_l48gv")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = ExtResource("3_ecwwl")
+theme_override_styles/pressed = ExtResource("4_kk3ma")
+theme_override_styles/hover = ExtResource("5_nrnbx")
+text = "Credit"
+
+[node name="Transition" type="ColorRect" parent="." unique_id=1816684066]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=153892631]
+libraries/ = SubResource("AnimationLibrary_kk3ma")
+
+[connection signal="pressed" from="VBoxContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]
