@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 @onready var questionBox: Label = $QuestionBox
 @onready var answerBox: LineEdit = $AnswerBox
@@ -16,6 +16,7 @@ var operationGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
+	$Name.text = "Name: " + Global.player_name
 	answerBox.text_submitted.connect(_answer_confirmed)
 	#_generate_question_1() 
 	_generate_question_2() 

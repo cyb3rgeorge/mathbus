@@ -6,6 +6,7 @@ signal button_pressed
 var tween: Tween
 var latest_char: int
 var player_name: String
+var game_scene = preload("res://main.tscn")
 
 func _ready() -> void:
 	$AnimationPlayer.play("transition")
@@ -19,11 +20,15 @@ func _ready() -> void:
 	get_node("AnimationPlayer").play("Button_hide")
 	await get_node("AnimationPlayer").animation_finished
 	$VBoxContainer/Button.hide()
-	player_name = $VBoxContainer/Input.text
-
+	Global.player_name = $VBoxContainer/Input.text
 	await show_text($Dialogue, """holly crap ...  i have my math homework. . .""", 12.0)
 	await get_tree().create_timer(2.0).timeout
-	await show_text($Dialogue, """even worse. . . i have to do it on the BUS""", 8.0)
+	await show_text($Dialogue, """even worse. . . i have to do it on the BUS""", 12.0)
+	await get_tree().create_timer(2.0).timeout
+	$Transition.show()
+	$AnimationPlayer.play("transition_out")
+	await $AnimationPlayer.animation_finished
+	get_tree().change_scene_to_packed(game_scene)
 	
 
 

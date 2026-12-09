@@ -4,13 +4,9 @@
 [ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://Font-Regular.ttf" id="2_7a8ye"]
 [ext_resource type="AudioStream" uid="uid://bodjqbkk4x5wd" path="res://ClickKeyboardSound.mp3" id="3_0a7ni"]
 [ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://button.tres" id="3_u2rf6"]
+[ext_resource type="StyleBox" uid="uid://iaxwf6lddcbq" path="res://input.tres" id="3_y6ycx"]
 [ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://pressed.tres" id="4_y6ycx"]
 [ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://hover.tres" id="5_dpxxx"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7byyd"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_bottom = 2
-border_color = Color(0.4121524, 0.4121525, 0.41215223, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u52xd"]
 
@@ -91,12 +87,28 @@ tracks/0/keys = {
 "values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_dk2oa"]
+resource_name = "transition_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dpxxx"]
 _data = {
 &"Button_hide": SubResource("Animation_y72e6"),
 &"Button_show": SubResource("Animation_u2rf6"),
 &"RESET": SubResource("Animation_y6ycx"),
-&"transition": SubResource("Animation_dpxxx")
+&"transition": SubResource("Animation_dpxxx"),
+&"transition_out": SubResource("Animation_dk2oa")
 }
 
 [node name="Intro" type="Control" unique_id=1512752318]
@@ -141,7 +153,7 @@ theme_override_colors/font_uneditable_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0.7079658, 0.70796674, 0.7079661, 1)
 theme_override_fonts/font = ExtResource("2_7a8ye")
 theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_7byyd")
+theme_override_styles/normal = ExtResource("3_y6ycx")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_u52xd")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2y6nn")
 placeholder_text = "Type Your Name Here"

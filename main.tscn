@@ -2,40 +2,131 @@
 
 [ext_resource type="Script" uid="uid://bmnq0xaqnlh0x" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://bf7oip8gflf61" path="res://camera_2d.gd" id="2_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://cg6eedc60g5fr" path="res://paperPlaceholder.png" id="3_h2yge"]
+[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://Font-Regular.ttf" id="3_h2yge"]
+[ext_resource type="StyleBox" uid="uid://iaxwf6lddcbq" path="res://input.tres" id="4_1bvp3"]
 
-[node name="Node2D" type="Node2D" unique_id=809278188]
+[node name="Main" type="Control" unique_id=1311678205]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_ig7tw")
+
+[node name="bg" type="ColorRect" parent="." unique_id=12762574]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2449.0
+offset_top = -1406.0
+offset_right = 2449.0
+offset_bottom = 1406.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1107531636]
 position = Vector2(576, 324)
 script = ExtResource("2_0xm2m")
 
-[node name="Paper" type="Sprite2D" parent="." unique_id=1334860328]
-position = Vector2(575, 325)
-scale = Vector2(41.06251, 51.062496)
-texture = ExtResource("3_h2yge")
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1334084118]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -163.0
+offset_top = -232.0
+offset_right = 163.0
+offset_bottom = 232.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.96024394, 0.96024394, 0.96024394, 1)
+
+[node name="Topic" type="Label" parent="." unique_id=1019990503]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.0
+offset_top = -222.0
+offset_right = 153.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 25
+text = "Math Exercise: Chapter 1"
+vertical_alignment = 1
+
+[node name="Name" type="Label" parent="." unique_id=1517572457]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -148.0
+offset_top = -190.0
+offset_right = 147.0
+offset_bottom = -148.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 20
+text = "Name:"
+vertical_alignment = 1
 
 [node name="QuestionBox" type="Label" parent="." unique_id=311711365]
-offset_left = 484.0
-offset_top = 214.0
-offset_right = 692.0
-offset_bottom = 288.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = -168.0
+offset_right = 132.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Question"
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 32
+text = "Math Question here"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AnswerBox" type="LineEdit" parent="." unique_id=1007438158]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 520.0
-offset_top = 410.0
-offset_right = 631.0
-offset_bottom = 441.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = 29.0
+offset_right = 132.0
+offset_bottom = 102.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.56095445, 0.56095535, 0.5609545, 1)
+theme_override_fonts/font = ExtResource("3_h2yge")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = ExtResource("4_1bvp3")
+theme_override_styles/read_only = ExtResource("4_1bvp3")
+theme_override_styles/focus = ExtResource("4_1bvp3")
+placeholder_text = "Type Your Answer Here"
+alignment = 1
 
 [node name="ShakeTimer" type="Timer" parent="." unique_id=1804228943]
 
