@@ -61,7 +61,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_h2yge")
 theme_override_font_sizes/font_size = 25
-text = "Math Exercise: Chapter 1"
+text = "Math Exercise: Day 1"
 vertical_alignment = 1
 
 [node name="Name" type="Label" parent="." unique_id=1517572457]
@@ -129,5 +129,27 @@ placeholder_text = "Answer Here"
 alignment = 1
 
 [node name="ShakeTimer" type="Timer" parent="." unique_id=1804228943]
+autostart = true
 
-[connection signal="timeout" from="ShakeTimer" to="Camera2D" method="_on_timer_timeout"]
+[node name="CountdownTimer" type="Timer" parent="." unique_id=200580007]
+autostart = true
+
+[node name="Countdown" type="Label" parent="." unique_id=847588551]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 44.0
+offset_right = -844.0
+offset_bottom = -429.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 128
+text = "60"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+metadata/_edit_use_anchors_ = true
+
+[connection signal="timeout" from="ShakeTimer" to="Camera2D" method="_on_shake_timer_timeout"]
+[connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]

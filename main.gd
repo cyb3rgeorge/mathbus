@@ -1,15 +1,21 @@
 extends Control
 
+@onready var shakeTimer: Timer = $ShakeTimer
 @onready var questionBox: Label = $QuestionBox
 @onready var answerBox: LineEdit = $AnswerBox
+@onready var countdown: Label = $Countdown
+
+var timer: int = 60
 
 var question: String
+var answer: int
+var previousQuestion: String
+var previousAnswer: int
 var n1: int
 var n2: int
 var operationNumber: int
 var operation: String
 const operationType = ["+", "-", "x", "/"]
-var answer: int
 
 var numberGenerator = RandomNumberGenerator.new()
 var operationGenerator = RandomNumberGenerator.new()
@@ -81,9 +87,10 @@ func _generate_question_3():
 		_generate_question_3() #Regenerate question
 	
 	
-	
 func _answer_confirmed(playerAnswerStr: String) -> void:
 	var playerAnswer = int(playerAnswerStr)
+	previousQuestion = question
+	previousAnswer = answer
 	#print(playerAnswer)
 	if answer == playerAnswer:
 		_correct()
@@ -102,3 +109,9 @@ func _incorrect():
 	print("INCORRECT! " + str(Global.correct) + "/" +str(Global.correct+Global.incorrect))
 	answerBox.clear()
 	_ready()
+
+
+func _on_countdown_timer_timeout() -> void:
+	timer -= 1
+	print("Countdown: ", timer, " s")
+	countdown.text = str(timer)
