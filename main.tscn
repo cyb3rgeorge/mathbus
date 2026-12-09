@@ -91,15 +91,15 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -132.0
-offset_top = -168.0
+offset_top = -146.0
 offset_right = 132.0
-offset_bottom = -4.0
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_h2yge")
-theme_override_font_sizes/font_size = 32
-text = "Math Question here"
+theme_override_font_sizes/font_size = 64
+text = "Question"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -121,11 +121,11 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0.56095445, 0.56095535, 0.5609545, 1)
 theme_override_fonts/font = ExtResource("3_h2yge")
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = ExtResource("4_1bvp3")
 theme_override_styles/read_only = ExtResource("4_1bvp3")
 theme_override_styles/focus = ExtResource("4_1bvp3")
-placeholder_text = "Type Your Answer Here"
+placeholder_text = "Answer Here"
 alignment = 1
 
 [node name="ShakeTimer" type="Timer" parent="." unique_id=1804228943]
