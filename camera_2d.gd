@@ -18,12 +18,13 @@ var trauma_power: int = 2
 func _ready() -> void:
 	randomize()
 	if SHAKE_ENABLED:
+		shakeTimer.start()
 		_on_shake_timer_timeout()
 	
 func _on_shake_timer_timeout() -> void:
 	var randomEvent: float = numberGenerator.randf_range(0.0, 1.0)
 	#print(randomEvent)
-	if randomEvent >= 0.0:
+	if randomEvent >= 0.5:
 		add_trauma(5.0)
 	
 #func _input(event: InputEvent) -> void:
