@@ -3,28 +3,34 @@ extends Node
 var player_name = ""
 
 #daily
-var correct: int = 0
-var incorrect: int = 0
-var Total
+var correct: int
+var incorrect: int
 
 #total
 var T_correct = 0
 var T_incorrect = 0
 var T_Total
 
-var questions_1: int = 0
-var questions_2: int = 0
-var questions_3: int = 0
 
-var correct_questions_1: int = 0
-var correct_questions_2: int = 0
-var correct_questions_3: int = 0
+# Day-to-day variables
 
-var incorrect_questions_1: int = 0
-var incorrect_questions_2: int = 0
-var incorrect_questions_3: int = 0
+var answered_questions: int
+var assigned_questions: int
+
+var generate_questions_1: int
+var generate_questions_2: int
+var generate_questions_3: int
+
+var assigned_questions_1: int
+var assigned_questions_2: int
+var assigned_questions_3: int
+
+var correct_questions_1: int
+var correct_questions_2: int
+var correct_questions_3: int
+
+var incorrect_questions_1: int
+var incorrect_questions_2: int
+var incorrect_questions_3: int
 
 var day = 1
-
-func _process(delta: float) -> void:
-	Total = correct + incorrect

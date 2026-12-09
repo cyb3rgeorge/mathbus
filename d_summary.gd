@@ -6,14 +6,14 @@ signal button_pressed
 var tween: Tween
 var latest_char: int
 var game_scene = preload("res://main.tscn")
-var correct_percent = round(Global.correct/Global.Total * 100)
+var correct_percent = round(Global.correct/Global.assigned_questions * 100)
 
 func _ready() -> void:
 	$AnimationPlayer.play("transition")
 	await $AnimationPlayer.animation_finished
 	$Transition.hide()
 	await get_tree().create_timer(0.7).timeout
-	if Global.Total == 0:
+	if Global.answered_questions == 0:
 		await show_text($Dialogue, """Today, you didn't do any homework! You get scolded... """, 12.0)
 		await show_text($Dialogue, """TMR HOMEWORK +10""", 12.0)
 	else: 

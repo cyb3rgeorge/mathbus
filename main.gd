@@ -1,7 +1,7 @@
 extends Control
 
 @onready var topic: Label = $Topic
-@onready var playerName: Label = $Name
+@onready var nameAndCompletion: Label = $NameAndCompletion
 @onready var shakeTimer: Timer = $ShakeTimer
 @onready var questionBox: Label = $QuestionBox
 @onready var answerBox: LineEdit = $AnswerBox
@@ -26,37 +26,36 @@ var operationGenerator = RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	Global.incorrect_questions_1 = 3
-	Global.incorrect_questions_2 = 3
-	Global.incorrect_questions_3 = 3
+	#Global.incorrect_questions_1 = 3
+	#Global.incorrect_questions_2 = 3
+	#Global.incorrect_questions_3 = 3
 	topic.text = "Math Exercise: Day " + str(Global.day)
-	playerName.text = "Name: " + Global.player_name
 	answerBox.text_submitted.connect(_answer_confirmed)
 	#_generate_question_1() 
 	#_generate_question_2() 
 	#_generate_question_3() 
 	
-	# Reset all questions to 0
-	Global.questions_1 = 0
-	Global.questions_2 = 0
-	Global.questions_3 = 0
-	
 	# Set number of questions to be generated
 	if Global.day == 1:
-		Global.questions_1 = 10
+		Global.generate_questions_1 = 3 # Set to a different value for debugging
 	elif Global.day == 2:
-		Global.questions_1 = 10 + Global.incorrect_questions_1
+		Global.generate_questions_1 = 10 + Global.incorrect_questions_1
 	elif Global.day == 3:
-		Global.questions_1 = Global.incorrect_questions_1
-		Global.questions_2 = 10
+		Global.generate_questions_1 = Global.incorrect_questions_1
+		Global.generate_questions_2 = 10
 	elif Global.day == 4:
-		Global.questions_1 = Global.incorrect_questions_1
-		Global.questions_2 = Global.incorrect_questions_2
-		Global.questions_3 = 10
+		Global.generate_questions_1 = Global.incorrect_questions_1
+		Global.generate_questions_2 = Global.incorrect_questions_2
+		Global.generate_questions_3 = 10
 	elif Global.day == 5:
-		Global.questions_1 = 4 + Global.incorrect_questions_1
-		Global.questions_2 = 3 + Global.incorrect_questions_2
-		Global.questions_3 = 3 + Global.incorrect_questions_3
+		Global.generate_questions_1 = 4 + Global.incorrect_questions_1
+		Global.generate_questions_2 = 3 + Global.incorrect_questions_2
+		Global.generate_questions_3 = 3 + Global.incorrect_questions_3
+	
+	Global.assigned_questions = Global.generate_questions_1 + Global.generate_questions_2 + Global.generate_questions_3
+	Global.assigned_questions_1 = Global.generate_questions_1
+	Global.assigned_questions_2 = Global.generate_questions_2
+	Global.assigned_questions_3 = Global.generate_questions_3
 	
 	# Reset all correct/incorrect questions to 0
 	Global.correct_questions_1 = 0
@@ -66,20 +65,19 @@ func _ready() -> void:
 	Global.incorrect_questions_2 = 0
 	Global.incorrect_questions_3 = 0
 	
-	print("1: ", Global.questions_1)
-	print("2: ", Global.questions_2)
-	print("3: ", Global.questions_3)
+	print("1: ", Global.generate_questions_1)
+	print("2: ", Global.generate_questions_2)
+	print("3: ", Global.generate_questions_3)
+	
+	nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions)
 	
 	# Generate first question
-	if Global.questions_3 > 0:
+	if Global.generate_questions_3 > 0:
 		_generate_question_3()
-	elif Global.questions_2 > 0:
+	elif Global.generate_questions_2 > 0:
 		_generate_question_2()
-	elif Global.questions_1 > 0:
+	elif Global.generate_questions_1 > 0:
 		_generate_question_1()
-	if Global.questions_1 + Global.questions_2 + Global.questions_3 <= 0:
-		_day_complete()
-	
 	
 	
 # Type 1 Question (additon or substraction between two integers)
@@ -106,7 +104,7 @@ func _generate_question_1():
 	print("Q: ", question)
 	print("A: ", answer)
 	
-	Global.questions_1 -= 1
+	Global.generate_questions_1 -= 1
 	
 # Type 2 Question (multiplication between two integers)
 func _generate_question_2():
@@ -124,7 +122,7 @@ func _generate_question_2():
 	print("Q: ", question)
 	print("A: ", answer)
 	
-	Global.questions_2 -= 1
+	Global.generate_questions_2 -= 1
 	
 # Type 3 Question (division between two integers returning an integer)
 func _generate_question_3():
@@ -151,10 +149,12 @@ func _generate_question_3():
 		print("DENOMINATOR = 0 // REROLL")
 		_generate_question_3() #Regenerate question
 		
-	Global.questions_3 -= 1
+	Global.generate_questions_3 -= 1
 	
 	
 func _answer_confirmed(playerAnswerStr: String) -> void:
+	Global.answered_questions += 1
+	nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions)
 	# Check if the answer is correct
 	var playerAnswer = int(playerAnswerStr)
 	previousQuestion = question
@@ -165,14 +165,21 @@ func _answer_confirmed(playerAnswerStr: String) -> void:
 	else:
 		_incorrect()
 		
+	print("1: ", Global.generate_questions_1)
+	print("2: ", Global.generate_questions_2)
+	print("3: ", Global.generate_questions_3)
+	
 	# Generate next question
-	if Global.questions_3 > 0:
+	if Global.generate_questions_3 > 0:
 		_generate_question_3()
-	elif Global.questions_2 > 0:
+	elif Global.generate_questions_2 > 0:
 		_generate_question_2()
-	elif Global.questions_1 > 0:
+	elif Global.generate_questions_1 > 0:
 		_generate_question_1()
-	if Global.questions_1 + Global.questions_2 + Global.questions_3 <= 0:
+	# Both lines below this is bugged code
+	#if Global.questions_1 + Global.questions_2 + Global.questions_3 <= 0:
+		#_day_complete()
+	if Global.answered_questions == Global.assigned_questions:
 		_day_complete()
 	
 	
@@ -214,11 +221,13 @@ func _day_complete():
 	
 	# Calculate number of incorrect questions
 	# Incomplete questions are taken to be incorrect
-	Global.incorrect_questions_1 = Global.questions_1 - Global.correct_questions_1
-	Global.incorrect_questions_2 = Global.questions_2 - Global.correct_questions_2
-	Global.incorrect_questions_3 = Global.questions_3 - Global.correct_questions_3
+	Global.incorrect_questions_1 = Global.assigned_questions_1 - Global.correct_questions_1
+	Global.incorrect_questions_2 = Global.assigned_questions_2 - Global.correct_questions_2
+	Global.incorrect_questions_3 = Global.assigned_questions_3 - Global.correct_questions_3
 	Global.incorrect = Global.incorrect_questions_1 + Global.incorrect_questions_2 + Global.incorrect_questions_3
 	
 	print("DAY COMPLETE")
+	print(Global.correct)
+	print(Global.incorrect)
 	Global.day += 1
 	get_tree().change_scene_to_packed(D_Summary_scene)
