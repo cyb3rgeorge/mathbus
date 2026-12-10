@@ -20,20 +20,21 @@ var operationNumber: int
 var operation: String
 const operationType = ["+", "-", "x", "÷"]
 var questionType: int = 0
+var amnesiaNumber: int = 0
 
 var numberGenerator = RandomNumberGenerator.new()
 
 const chance = {
-	0: ["Title0", "Description"],
-	1: ["Title1", "Description"],
-	2: ["Title2", "Description"],
-	3: ["Title3", "Description"],
-	4: ["Title4", "Description"],
-	5: ["Title5", "Description"],
-	6: ["Title6", "Description"],
-	7: ["Title7", "Description"],
-	8: ["Title8", "Description"],
-	9: ["Title9", "Description"]
+	0: ["-10s", "Description", -10],
+	1: ["-20s", "Description", -20],
+	2: ["-30s", "Description", -30],
+	3: ["+10s", "Description", 10],
+	4: ["+20s", "Description", 20],
+	5: ["+30s", "Description", 30],
+	6: ["+60s", "Description", 60],
+	7: ["Time halved", "Description", 0.5],
+	8: ["Time doubled", "Description", 2],
+	9: ["Amnesia", "Description", "Redo previous question"]
 }
 
 
@@ -167,7 +168,7 @@ func _generate_question_3():
 # Check for correct/incorrect answers and generate next question
 func _answer_confirmed(playerAnswerStr: String) -> void:
 	Global.answered_questions += 1
-	nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions)
+	nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions + amnesiaNumber)
 	# Check if the answer is correct
 	var playerAnswer = int(playerAnswerStr)
 	previousQuestion = question
@@ -192,7 +193,7 @@ func _answer_confirmed(playerAnswerStr: String) -> void:
 	# Both lines below this is bugged code
 	#if Global.questions_1 + Global.questions_2 + Global.questions_3 <= 0:
 		#_day_complete()
-	if Global.answered_questions == Global.assigned_questions:
+	if Global.answered_questions == (Global.assigned_questions + amnesiaNumber):
 		_day_complete()
 	
 func _correct():
@@ -226,7 +227,36 @@ func _on_chance_card_pressed() -> void:
 	#print(chanceNumber)
 	var chanceSelected = chance[chanceNumber][0]
 	print(chanceSelected)
-	
+	if chanceNumber <= 6:
+		timer += chance[chanceNumber][2]
+	elif chanceNumber <= 8:
+		timer = timer * chance[chanceNumber][2]
+	else:
+		if previousQuestion != "":
+			answer = previousAnswer
+			question = previousQuestion
+			questionBox.text = question
+			print("--------")
+			print("Q: ", question)
+			print("A: ", answer)
+			amnesiaNumber += 1
+			nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions + amnesiaNumber)
+			
+			if Global.day == 1:
+				Global.generate_questions_1 += 1 # Set to a different value for debugging
+			elif Global.day == 2:
+				Global.generate_questions_1 += 1
+			elif Global.day == 3:
+				Global.generate_questions_2 += 1
+			elif Global.day == 4:
+				Global.generate_questions_3 += 1
+			elif Global.day == 5:
+				Global.generate_questions_1 += 1
+		else:
+			_on_chance_card_pressed()
+		
+	if timer <= 0:
+		_day_complete()
 
 # Countdown
 func _on_countdown_timer_timeout() -> void:
