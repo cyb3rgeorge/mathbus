@@ -22,7 +22,19 @@ const operationType = ["+", "-", "x", "÷"]
 var questionType: int = 0
 
 var numberGenerator = RandomNumberGenerator.new()
-var operationGenerator = RandomNumberGenerator.new()
+
+const chance = {
+	0: ["Title0", "Description"],
+	1: ["Title1", "Description"],
+	2: ["Title2", "Description"],
+	3: ["Title3", "Description"],
+	4: ["Title4", "Description"],
+	5: ["Title5", "Description"],
+	6: ["Title6", "Description"],
+	7: ["Title7", "Description"],
+	8: ["Title8", "Description"],
+	9: ["Title9", "Description"]
+}
 
 
 func _ready() -> void:
@@ -89,7 +101,7 @@ func _generate_question_1():
 	if n1 == 0 or n2 == 0:
 		_generate_question_1()
 		
-	operationNumber = operationGenerator.randi_range(0,1)
+	operationNumber = numberGenerator.randi_range(0,1)
 	operation = operationType[operationNumber]
 	#print(operation)
 	
@@ -152,6 +164,7 @@ func _generate_question_3():
 	Global.generate_questions_3 -= 1
 	
 	
+# Check for correct/incorrect answers and generate next question
 func _answer_confirmed(playerAnswerStr: String) -> void:
 	Global.answered_questions += 1
 	nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions)
@@ -182,7 +195,6 @@ func _answer_confirmed(playerAnswerStr: String) -> void:
 	if Global.answered_questions == Global.assigned_questions:
 		_day_complete()
 	
-	
 func _correct():
 	# Calculate number of correct questions depending on the type
 	if questionType == 1:
@@ -208,6 +220,15 @@ func _incorrect():
 	answerBox.clear()
 
 
+# Chance cards
+func _on_chance_card_pressed() -> void:
+	var chanceNumber = numberGenerator.randi_range(0, 9)
+	#print(chanceNumber)
+	var chanceSelected = chance[chanceNumber][0]
+	print(chanceSelected)
+	
+
+# Countdown
 func _on_countdown_timer_timeout() -> void:
 	timer -= 1
 	print("Countdown: ", timer, " s")
@@ -215,6 +236,8 @@ func _on_countdown_timer_timeout() -> void:
 	if timer <= 0:
 		_day_complete()
 
+
+# Scene transition
 func _day_complete():
 	# Calculate number of correct questions
 	Global.correct = Global.correct_questions_1 + Global.correct_questions_2 + Global.correct_questions_3

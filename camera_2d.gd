@@ -2,7 +2,7 @@ extends Camera2D
 
 @onready var shakeTimer: Timer = $"../ShakeTimer"
 
-var SHAKE_ENABLED: bool = true
+var SHAKE_ENABLED: bool = false
 
 @export var decay: float = 0.5
 @export var max_offset: Vector2 = Vector2(1000, 700)
