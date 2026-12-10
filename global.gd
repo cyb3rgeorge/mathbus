@@ -2,15 +2,35 @@ extends Node
 
 var player_name = ""
 
-var correct = 0
-var incorrect = 0
+#daily
+var correct: int
+var incorrect: int
 
-var questions_1 = 0
-var questions_2 = 0
-var questions_3 = 0
+#total
+var T_correct = 0
+var T_incorrect = 0
+var T_Total
 
-var incorrect_questions_1 = 0
-var incorrect_questions_2 = 0
-var incorrect_questions_3 = 0
+
+# Day-to-day variables
+
+var answered_questions: int
+var assigned_questions: int
+
+var generate_questions_1: int
+var generate_questions_2: int
+var generate_questions_3: int
+
+var assigned_questions_1: int
+var assigned_questions_2: int
+var assigned_questions_3: int
+
+var correct_questions_1: int
+var correct_questions_2: int
+var correct_questions_3: int
+
+var incorrect_questions_1: int
+var incorrect_questions_2: int
+var incorrect_questions_3: int
 
 var day = 1
