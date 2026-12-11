@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://buk5chdxgdsnl"]
 
 [ext_resource type="Script" uid="uid://1k3n3kuf2kwo" path="res://scripts/intro.gd" id="1_s2ta7"]
-[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/font_regular.ttf" id="2_7a8ye"]
+[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/SwankyandMooMoo-Regular.ttf" id="2_7a8ye"]
 [ext_resource type="AudioStream" uid="uid://bodjqbkk4x5wd" path="res://media/ClickKeyboardSound.mp3" id="3_0a7ni"]
 [ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="3_u2rf6"]
 [ext_resource type="StyleBox" uid="uid://iaxwf6lddcbq" path="res://resources/input.tres" id="3_y6ycx"]

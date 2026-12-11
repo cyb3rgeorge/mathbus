@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cnbobcwbangqg"
-path="res://.godot/imported/font_regular.ttf-ffec9c3bef1b260e568fc66e77540734.fontdata"
+path="res://.godot/imported/SwankyandMooMoo-Regular.ttf-6831f8b75cec1e1db6c3e99a72254651.fontdata"
 
 [deps]
 
-source_file="res://fonts/font_regular.ttf"
-dest_files=["res://.godot/imported/font_regular.ttf-ffec9c3bef1b260e568fc66e77540734.fontdata"]
+source_file="res://fonts/SwankyandMooMoo-Regular.ttf"
+dest_files=["res://.godot/imported/SwankyandMooMoo-Regular.ttf-6831f8b75cec1e1db6c3e99a72254651.fontdata"]
 
 [params]
 

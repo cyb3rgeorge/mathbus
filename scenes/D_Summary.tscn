@@ -2,7 +2,7 @@
 
 [ext_resource type="AudioStream" uid="uid://bodjqbkk4x5wd" path="res://media/ClickKeyboardSound.mp3" id="1_fwrko"]
 [ext_resource type="Script" uid="uid://bamxupq6y2wg1" path="res://scripts/d_summary.gd" id="1_uvtql"]
-[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/font_regular.ttf" id="2_uvtql"]
+[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/SwankyandMooMoo-Regular.ttf" id="2_uvtql"]
 
 [sub_resource type="Animation" id="Animation_y6ycx"]
 length = 0.001

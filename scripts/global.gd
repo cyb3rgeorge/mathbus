@@ -8,9 +8,8 @@ var correct: int
 var incorrect: int
 
 #total
-var T_correct = 0
-var T_incorrect = 0
-var T_Total
+var total_correct: int
+var total_incorrect: int
 
 
 # Day-to-day variables
