@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://cnbobcwbangqg"
-path="res://.godot/imported/SwankyandMooMoo-Regular.ttf-6831f8b75cec1e1db6c3e99a72254651.fontdata"
+uid="uid://bxeje4kve7e84"
+path="res://.godot/imported/AtkinsonHyperlegibleNext-Italic.ttf-1070c8ea8b88757ef0723ef64e2206c2.fontdata"
 
 [deps]
 
-source_file="res://fonts/SwankyandMooMoo-Regular.ttf"
-dest_files=["res://.godot/imported/SwankyandMooMoo-Regular.ttf-6831f8b75cec1e1db6c3e99a72254651.fontdata"]
+source_file="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Italic.ttf"
+dest_files=["res://.godot/imported/AtkinsonHyperlegibleNext-Italic.ttf-1070c8ea8b88757ef0723ef64e2206c2.fontdata"]
 
 [params]
 

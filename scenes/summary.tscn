@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bamxupq6y2wg1" path="res://scripts/summary.gd" id="1_yv4wi"]
 [ext_resource type="AudioStream" uid="uid://bodjqbkk4x5wd" path="res://media/ClickKeyboardSound.mp3" id="2_7x5ch"]
-[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/SwankyandMooMoo-Regular.ttf" id="3_lh8ni"]
+[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="3_yv4wi"]
+[ext_resource type="FontFile" uid="uid://duya1at4e3dqk" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Medium.ttf" id="4_eu5h2"]
+[ext_resource type="FontFile" uid="uid://daqo3fkimfosi" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Regular.ttf" id="5_v5d4c"]
+[ext_resource type="FontFile" uid="uid://c37gjj78emep2" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Bold.ttf" id="6_mesgp"]
 
 [sub_resource type="Animation" id="Animation_y6ycx"]
 length = 0.001
@@ -88,12 +91,13 @@ offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_lh8ni")
+theme_override_fonts/font = ExtResource("3_yv4wi")
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Transition" type="ColorRect" parent="." unique_id=1910607948]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -104,3 +108,85 @@ color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1049985733]
 libraries/ = SubResource("AnimationLibrary_h2qnt")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=605452601]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -163.0
+offset_top = -194.0
+offset_right = 163.0
+offset_bottom = 191.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.96024394, 0.96024394, 0.96024394, 1)
+
+[node name="SummaryTitle" type="Label" parent="." unique_id=843348961]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -184.0
+offset_right = 165.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_eu5h2")
+theme_override_font_sizes/font_size = 48
+text = "Summary"
+vertical_alignment = 1
+
+[node name="Summary" type="Label" parent="." unique_id=846978012]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -119.0
+offset_top = -120.0
+offset_right = 158.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("5_v5d4c")
+theme_override_font_sizes/font_size = 20
+text = "Name:
+Correct: 
+Incorrect: 
+Grade:"
+
+[node name="Grade" type="Label" parent="." unique_id=1226174111]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -118.0
+offset_right = 189.99994
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.2375434
+theme_override_colors/font_color = Color(1, 0.13725491, 0.15686275, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("6_mesgp")
+theme_override_font_sizes/font_size = 256
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1

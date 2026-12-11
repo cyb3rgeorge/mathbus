@@ -20,16 +20,25 @@ func _ready() -> void:
 	await get_tree().create_timer(0.7).timeout
 	if Global.answered_questions == 0:
 		await show_text($Dialogue, """Today, you didn't do any homework! You get scolded... """, 12.0)
-		await show_text($Dialogue, """TOMORROW'S HOMEWORK +""" + str(Global.incorrect), 12.0)
+		if Global.day > 5: 
+			await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
+		else:
+			await show_text($Dialogue, """TOMORROW'S HOMEWORK +""" + str(Global.incorrect), 12.0)
 	else: 
 		await show_text($Dialogue, """Today, you did your math homework... """, 12.0)
 		await get_tree().create_timer(1.0).timeout
-		if score < 0.2:
+		if score < 0.3:
 			await show_text($Dialogue, "TERRIBLE!!! You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect!", 12.0)
-			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
-		elif score < 0.5:
+			if Global.day > 5: 
+				await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
+			else:
+				await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+		elif score < 0.6:
 			await show_text($Dialogue, "MEDIOCRE. You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect.", 12.0)
-			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+			if Global.day > 5: 
+				await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
+			else:
+				await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
 		elif score < 0.8:
 			await show_text($Dialogue, "GOOD. You got " + str(Global.correct) + " correct and only " + str(Global.incorrect) + " incorrect!", 12.0)
 			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
@@ -45,6 +54,14 @@ func _ready() -> void:
 	await $AnimationPlayer.animation_finished
 	
 	if Global.day > 5:
+		$Dialogue.hide()
+		$AnimationPlayer.play("transition")
+		await $AnimationPlayer.animation_finished
+		$ColorRect2.show()
+		$SummaryTitle.show()
+		$Summary.show()
+		$Grade.show()
+		$Transition.hide()
 		var grade: String
 		if score > 0.90:
 			grade = "A"
@@ -61,9 +78,15 @@ func _ready() -> void:
 			"//////////\nWEEK END\n//////////",
 			"\nTotal Correct: ", Global.total_correct,
 			"\nTotal Incorrect: ", Global.total_incorrect,
-			"\nScore: ", overall_score*100, "%",
 			"\nGrade: ", grade
-			)
+		)
+		$Summary.text = (
+			"Name: " + Global.player_name +
+			"\nCorrect: " + str(Global.total_correct) +
+			"\nIncorrect: " + str(Global.total_incorrect) +
+			"\nGrade: "
+		)
+		$Grade.text = grade
 	else:
 		Global.resets()
 	
