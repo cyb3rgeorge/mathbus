@@ -6,36 +6,46 @@ signal button_pressed
 var tween: Tween
 var latest_char: int
 @onready var game_scene = preload("res://main.tscn")
-var correct_percent = round(Global.correct/Global.assigned_questions * 100)
+var correct_fraction: float = float(Global.correct)/float(Global.assigned_questions)
+
 
 func _ready() -> void:
+	print(Global.correct)
+	print(Global.assigned_questions)
+	print(correct_fraction)
 	$AnimationPlayer.play("transition")
 	await $AnimationPlayer.animation_finished
 	$Transition.hide()
 	await get_tree().create_timer(0.7).timeout
 	if Global.answered_questions == 0:
 		await show_text($Dialogue, """Today, you didn't do any homework! You get scolded... """, 12.0)
-		await show_text($Dialogue, """TMR HOMEWORK +10""", 12.0)
+		await show_text($Dialogue, """TOMORROW'S HOMEWORK +""" + str(Global.incorrect), 12.0)
 	else: 
 		await show_text($Dialogue, """Today, you did your math homework... """, 12.0)
 		await get_tree().create_timer(1.0).timeout
-		if correct_percent <= 35:
-			await show_text($Dialogue, "VERY BAD!!! You have " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect!", 12.0)
-			await show_text($Dialogue, """TMR HOMEWORK +8""", 12.0)
-		elif correct_percent <= 60:
-			await show_text($Dialogue, "OKAY. You have " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect.", 12.0)
-			await show_text($Dialogue, """TMR HOMEWORK +5""", 12.0)
-		elif correct_percent <= 85:
-			await show_text($Dialogue, "GOOD. You have " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect only!", 12.0)
-			await show_text($Dialogue, """TMR HOMEWORK +3""", 12.0)
+		if correct_fraction < 0.2:
+			await show_text($Dialogue, "TERRIBLE!!! You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect!", 12.0)
+			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+		elif correct_fraction < 0.5:
+			await show_text($Dialogue, "MEDIOCRE. You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect.", 12.0)
+			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+		elif correct_fraction < 0.8:
+			await show_text($Dialogue, "GOOD. You got " + str(Global.correct) + " correct and only " + str(Global.incorrect) + " incorrect!", 12.0)
+			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+		elif correct_fraction < 1.0:
+			await show_text($Dialogue, "AWESOME! You got " + str(Global.correct) + " correct and only " + str(Global.incorrect) + " incorrect!", 12.0)
+			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
 		else:
-			await show_text($Dialogue, "AWESOME! You have " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect!", 12.0)
+			await show_text($Dialogue, "WOWZERS! You have a perfect score!", 12.0)
 	
 	await get_tree().create_timer(2.0).timeout
 	$Transition.show()
 	$AnimationPlayer.play("transition_out")
 	await $AnimationPlayer.animation_finished
 	Global.resets()
+	
+	if Global.day >= 5:
+		print("//////////\nWEEK END\n//////////")
 	
 
 

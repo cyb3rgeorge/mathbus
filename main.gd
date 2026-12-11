@@ -31,14 +31,16 @@ const chance = {
 	3: ["+10s", "Description", 10],
 	4: ["+20s", "Description", 20],
 	5: ["+30s", "Description", 30],
-	6: ["+60s", "Description", 60],
-	7: ["Time halved", "Description", 0.5],
+	6: ["Time halved", "Description", 0.50],
+	7: ["Time quartered", "Description", 0.25],
 	8: ["Time doubled", "Description", 2],
 	9: ["Amnesia", "Description", "Redo previous question"]
 }
 
 
 func _ready() -> void:
+	Global.answered_questions = 0
+	Global.assigned_questions = 0
 	#Global.incorrect_questions_1 = 3
 	#Global.incorrect_questions_2 = 3
 	#Global.incorrect_questions_3 = 3
@@ -166,22 +168,27 @@ func _generate_question_3():
 	
 	
 # Check for correct/incorrect answers and generate next question
-func _answer_confirmed(playerAnswerStr: String) -> void:
+func _answer_confirmed(playerAnswer: String) -> void:
 	Global.answered_questions += 1
 	nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions + amnesiaNumber)
 	# Check if the answer is correct
-	var playerAnswer = int(playerAnswerStr)
 	previousQuestion = question
 	previousAnswer = answer
 	#print(playerAnswer)
-	if answer == playerAnswer:
-		_correct()
-	else:
-		_incorrect()
+	if answer != 0:
+		if answer == int(playerAnswer):
+			_correct()
+		else:
+			_incorrect()
+	else: 
+		if str(answer) == playerAnswer:
+			_correct()
+		else:
+			_incorrect()
 		
-	print("1: ", Global.generate_questions_1)
-	print("2: ", Global.generate_questions_2)
-	print("3: ", Global.generate_questions_3)
+	#print("1: ", Global.generate_questions_1)
+	#print("2: ", Global.generate_questions_2)
+	#print("3: ", Global.generate_questions_3)
 	
 	# Generate next question
 	if Global.generate_questions_3 > 0:
@@ -190,9 +197,7 @@ func _answer_confirmed(playerAnswerStr: String) -> void:
 		_generate_question_2()
 	elif Global.generate_questions_1 > 0:
 		_generate_question_1()
-	# Both lines below this is bugged code
-	#if Global.questions_1 + Global.questions_2 + Global.questions_3 <= 0:
-		#_day_complete()
+
 	if Global.answered_questions == (Global.assigned_questions + amnesiaNumber):
 		_day_complete()
 	
@@ -200,13 +205,13 @@ func _correct():
 	# Calculate number of correct questions depending on the type
 	if questionType == 1:
 		Global.correct_questions_1 += 1
-		print("T1 Correct")
+		#print("T1 Correct")
 	elif questionType == 2:
 		Global.correct_questions_2 += 1
-		print("T2 Correct")
+		#print("T2 Correct")
 	elif questionType == 3: 
 		Global.correct_questions_3 += 1
-		print("T3 Correct")
+		#print("T3 Correct")
 	else:
 		pass
 		
@@ -227,14 +232,12 @@ func _on_chance_card_pressed() -> void:
 	#print(chanceNumber)
 	var chanceSelected = chance[chanceNumber][0]
 	print(chanceSelected)
-	$CanvasLayer/NOTICE.text = chanceSelected
-	$AnimationPlayer.play("Chance")
-	await $AnimationPlayer.animation_finished
-	$CanvasLayer/NOTICE.scale = Vector2(0, 0)
-	if chanceNumber <= 6:
+	if chanceNumber <= 5:
 		timer += chance[chanceNumber][2]
+		_display_chance_event(chanceSelected)
 	elif chanceNumber <= 8:
 		timer = timer * chance[chanceNumber][2]
+		_display_chance_event(chanceSelected)
 	else:
 		if previousQuestion != "":
 			answer = previousAnswer
@@ -245,6 +248,7 @@ func _on_chance_card_pressed() -> void:
 			print("A: ", answer)
 			amnesiaNumber += 1
 			nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions + amnesiaNumber)
+			_display_chance_event(chanceSelected)
 			
 			if Global.day == 1:
 				Global.generate_questions_1 += 1 # Set to a different value for debugging
@@ -255,13 +259,29 @@ func _on_chance_card_pressed() -> void:
 			elif Global.day == 4:
 				Global.generate_questions_3 += 1
 			elif Global.day == 5:
-				Global.generate_questions_1 += 1
+				if questionType == 1:
+					Global.generate_questions_1 += 1
+				elif questionType == 2:
+					Global.generate_questions_2 += 1
+				elif questionType == 3:
+					Global.generate_questions_3 += 1
+				else:
+					Global.generate_questions_1 += 1
 		else:
 			_on_chance_card_pressed()
-		
+	
+	timer = clamp(timer, 0, 600)
 	if timer <= 0:
 		_day_complete()
 
+
+func _display_chance_event(chanceSelected):
+	$CanvasLayer/NOTICE.text = chanceSelected
+	$AnimationPlayer.play("Chance")
+	await $AnimationPlayer.animation_finished
+	$CanvasLayer/NOTICE.scale = Vector2(0, 0)
+	
+	
 # Countdown
 func _on_countdown_timer_timeout() -> void:
 	timer -= 1
