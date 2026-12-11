@@ -34,7 +34,7 @@ var assigned_questions_1: int
 var assigned_questions_2: int
 var assigned_questions_3: int
 
-var day: int = 4
+var day: int = 1
 
 
 func resets():
