@@ -11,6 +11,7 @@ var total_assigned_questions: int
 
 
 # Day-to-day variables
+var chanceNumber
 
 var correct: int
 var incorrect: int
@@ -33,6 +34,7 @@ var incorrect_questions_3: int
 var assigned_questions_1: int
 var assigned_questions_2: int
 var assigned_questions_3: int
+
 
 var day: int = 1
 

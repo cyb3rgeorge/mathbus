@@ -74,12 +74,13 @@ func _ready() -> void:
 		else:
 			grade = "F"
 			
-		print(
-			"//////////\nWEEK END\n//////////",
-			"\nTotal Correct: ", Global.total_correct,
-			"\nTotal Incorrect: ", Global.total_incorrect,
-			"\nGrade: ", grade
-		)
+		#print(
+			#"//////////\nWEEK END\n//////////",
+			#"\nTotal Correct: ", Global.total_correct,
+			#"\nTotal Incorrect: ", Global.total_incorrect,
+			#"\nGrade: ", grade
+		#)
+		
 		$Summary.text = (
 			"Name: " + Global.player_name +
 			"\nCorrect: " + str(Global.total_correct) +

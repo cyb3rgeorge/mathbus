@@ -23,16 +23,13 @@ var amnesiaNumber: int = 0
 var numberGenerator = RandomNumberGenerator.new()
 
 const chance = {
-	0: ["-10s", "Description", -10],
-	1: ["-20s", "Description", -20],
-	2: ["-30s", "Description", -30],
-	3: ["+10s", "Description", 10],
-	4: ["+20s", "Description", 20],
-	5: ["+30s", "Description", 30],
-	6: ["Time halved", "Description", 0.50],
-	7: ["Time quartered", "Description", 0.25],
-	8: ["Time doubled", "Description", 2],
-	9: ["Amnesia", "Description", "Redo previous question"]
+	0: ["-15 s", "Description", -15],
+	1: ["-30 s", "Description", -30],
+	2: ["+15 s", "Description", +15],
+	3: ["+30 s", "Description", +30],
+	4: ["Time halved", "Description", 0.50],
+	5: ["Time doubled", "Description", 2],
+	6: ["Amnesia", "Description", "Redo previous question"]
 }
 
 
@@ -177,6 +174,7 @@ func _answer_confirmed(playerAnswer: String) -> void:
 	# Check if the answer is correct
 	previousQuestion = question
 	previousAnswer = answer
+
 	#print(playerAnswer)
 	if answer != 0:
 		if answer == int(playerAnswer):
@@ -230,17 +228,13 @@ func _incorrect():
 
 
 # Chance cards
-func _on_chance_card_pressed() -> void:
-	var chanceNumber = numberGenerator.randi_range(0, 9)
+func _on_chances_chance_number_chosen() -> void:
+	var chanceNumber = Global.chanceNumber 
 	#print(chanceNumber)
-	var chanceSelected = chance[chanceNumber][0]
-	print(chanceSelected)
-	if chanceNumber <= 5:
+	if chanceNumber <= 3:
 		timer += chance[chanceNumber][2]
-		_display_chance_event(chanceSelected)
-	elif chanceNumber <= 8:
+	elif chanceNumber <= 5:
 		timer = timer * chance[chanceNumber][2]
-		_display_chance_event(chanceSelected)
 	else:
 		if previousQuestion != "":
 			answer = previousAnswer
@@ -251,7 +245,6 @@ func _on_chance_card_pressed() -> void:
 			print("A: ", answer)
 			amnesiaNumber += 1
 			nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions + amnesiaNumber)
-			_display_chance_event(chanceSelected)
 			
 			if Global.day == 1:
 				Global.generate_questions_1 += 1 # Set to a different value for debugging
@@ -271,8 +264,8 @@ func _on_chance_card_pressed() -> void:
 				else:
 					Global.generate_questions_1 += 1
 		else:
-			_on_chance_card_pressed()
-	
+			pass
+			
 	timer = clamp(timer, 0, 600)
 	if timer <= 0:
 		_day_complete()
