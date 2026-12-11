@@ -1,6 +1,6 @@
 extends Control
 
-var intro_scene = preload("res://intro.tscn")
+var intro_scene = preload("res://scenes/intro.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

@@ -6,7 +6,7 @@ signal button_pressed
 var tween: Tween
 var latest_char: int
 var player_name: String
-var game_scene = preload("res://main.tscn")
+var game_scene = preload("res://scenes/main.tscn")
 
 func _ready() -> void:
 	$AnimationPlayer.play("transition")

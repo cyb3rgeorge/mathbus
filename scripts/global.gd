@@ -1,7 +1,7 @@
 extends Node
 
 var player_name = ""
-var game_scene = preload("res://main.tscn")
+var game_scene = preload("res://scenes/main.tscn")
 
 #daily
 var correct: int

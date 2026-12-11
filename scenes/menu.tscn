@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://6vcfn6715vrb"]
 
-[ext_resource type="Script" uid="uid://chvugpmxedb63" path="res://menu.gd" id="1_l48gv"]
-[ext_resource type="Texture2D" uid="uid://bxca2fbb44qvv" path="res://mainmenu.png" id="1_ytr4m"]
-[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://Font-Regular.ttf" id="2_l48gv"]
-[ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://button.tres" id="3_ecwwl"]
-[ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://pressed.tres" id="4_kk3ma"]
-[ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://hover.tres" id="5_nrnbx"]
+[ext_resource type="Script" uid="uid://chvugpmxedb63" path="res://scripts/menu.gd" id="1_g3eks"]
+[ext_resource type="Texture2D" uid="uid://bxca2fbb44qvv" path="res://media/mainmenu.png" id="2_v86rl"]
+[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/font_regular.ttf" id="3_13sgg"]
+[ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="4_i6lef"]
+[ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="5_70i5f"]
+[ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="6_mj5lg"]
 
 [sub_resource type="Animation" id="Animation_l48gv"]
 length = 0.001
@@ -95,7 +95,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_l48gv")
+script = ExtResource("1_g3eks")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1871358374]
 layout_mode = 1
@@ -111,7 +111,7 @@ offset_left = 75.0
 offset_top = 9.0
 offset_right = 1227.0
 offset_bottom = 657.0
-texture = ExtResource("1_ytr4m")
+texture = ExtResource("2_v86rl")
 
 [node name="Title" type="Label" parent="." unique_id=1175858584]
 custom_minimum_size = Vector2(750, 0)
@@ -119,7 +119,7 @@ layout_mode = 1
 offset_right = 588.0
 offset_bottom = 221.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_l48gv")
+theme_override_fonts/font = ExtResource("3_13sgg")
 theme_override_font_sizes/font_size = 150
 text = "Math Bus"
 horizontal_alignment = 1
@@ -149,11 +149,11 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_l48gv")
+theme_override_fonts/font = ExtResource("3_13sgg")
 theme_override_font_sizes/font_size = 50
-theme_override_styles/normal = ExtResource("3_ecwwl")
-theme_override_styles/pressed = ExtResource("4_kk3ma")
-theme_override_styles/hover = ExtResource("5_nrnbx")
+theme_override_styles/normal = ExtResource("4_i6lef")
+theme_override_styles/pressed = ExtResource("5_70i5f")
+theme_override_styles/hover = ExtResource("6_mj5lg")
 text = "Play"
 
 [node name="Settings" type="Button" parent="VBoxContainer" unique_id=951906450]
@@ -163,11 +163,11 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_l48gv")
+theme_override_fonts/font = ExtResource("3_13sgg")
 theme_override_font_sizes/font_size = 50
-theme_override_styles/normal = ExtResource("3_ecwwl")
-theme_override_styles/pressed = ExtResource("4_kk3ma")
-theme_override_styles/hover = ExtResource("5_nrnbx")
+theme_override_styles/normal = ExtResource("4_i6lef")
+theme_override_styles/pressed = ExtResource("5_70i5f")
+theme_override_styles/hover = ExtResource("6_mj5lg")
 text = "Settings"
 
 [node name="Credit" type="Button" parent="VBoxContainer" unique_id=1917422771]
@@ -177,11 +177,11 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("2_l48gv")
+theme_override_fonts/font = ExtResource("3_13sgg")
 theme_override_font_sizes/font_size = 50
-theme_override_styles/normal = ExtResource("3_ecwwl")
-theme_override_styles/pressed = ExtResource("4_kk3ma")
-theme_override_styles/hover = ExtResource("5_nrnbx")
+theme_override_styles/normal = ExtResource("4_i6lef")
+theme_override_styles/pressed = ExtResource("5_70i5f")
+theme_override_styles/hover = ExtResource("6_mj5lg")
 text = "Credit"
 
 [node name="Transition" type="ColorRect" parent="." unique_id=1816684066]

@@ -5,7 +5,7 @@ signal button_pressed
 
 var tween: Tween
 var latest_char: int
-@onready var game_scene = preload("res://main.tscn")
+@onready var game_scene = preload("res://scenes/main.tscn")
 var correct_fraction: float = float(Global.correct)/float(Global.assigned_questions)
 
 

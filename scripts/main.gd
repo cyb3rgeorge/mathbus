@@ -7,7 +7,7 @@ extends Control
 @onready var answerBox: LineEdit = $AnswerBox
 @onready var countdown: Label = $CanvasLayer/Countdown
 
-var D_Summary_scene = preload("res://D_Summary.tscn")
+var D_Summary_scene = preload("res://scenes/D_Summary.tscn")
 
 var timer: int = 60 # Supposed to be 60 but set differently for dev
 var question: String
@@ -158,9 +158,9 @@ func _generate_question_3():
 		print("Q: ", question)
 		print("A: ", answer)
 	else:
-		print("--------")
-		print("Q: ", question)
-		print("A: ", answer)
+		#print("--------")
+		#print("Q: ", question)
+		#print("A: ", answer)
 		print("DENOMINATOR = 0 // REROLL")
 		_generate_question_3() #Regenerate question
 		
