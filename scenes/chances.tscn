@@ -10,7 +10,7 @@ resource_name = "Box_enlarge"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Chances_1:custom_minimum_size")
+tracks/0/path = NodePath("bg/Chances_1:custom_minimum_size")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -43,7 +43,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.29803923)
 
-[node name="Chances_1" type="Label" parent="." unique_id=1939333893]
+[node name="Chances_1" type="Label" parent="bg" unique_id=1939333893]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 46.0
@@ -53,7 +53,7 @@ offset_bottom = 374.0
 pivot_offset = Vector2(50, 50)
 theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
 
-[node name="Chances_2" type="Label" parent="." unique_id=1127337423]
+[node name="Chances_2" type="Label" parent="bg" unique_id=1127337423]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 166.0
@@ -63,7 +63,7 @@ offset_bottom = 374.0
 pivot_offset = Vector2(50, 50)
 theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
 
-[node name="Chances_3" type="Label" parent="." unique_id=679311076]
+[node name="Chances_3" type="Label" parent="bg" unique_id=679311076]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 286.0
@@ -73,7 +73,7 @@ offset_bottom = 374.0
 pivot_offset = Vector2(50, 50)
 theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
 
-[node name="Chances_4" type="Label" parent="." unique_id=597149341]
+[node name="Chances_4" type="Label" parent="bg" unique_id=597149341]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 406.0
@@ -83,7 +83,7 @@ offset_bottom = 374.0
 pivot_offset = Vector2(50, 50)
 theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
 
-[node name="Chances_5" type="Label" parent="." unique_id=1351898597]
+[node name="Chances_5" type="Label" parent="bg" unique_id=1351898597]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 526.0
@@ -93,7 +93,7 @@ offset_bottom = 374.0
 pivot_offset = Vector2(50, 50)
 theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
 
-[node name="Chances_6" type="Label" parent="." unique_id=616591301]
+[node name="Chances_6" type="Label" parent="bg" unique_id=616591301]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 646.0
@@ -103,7 +103,7 @@ offset_bottom = 374.0
 pivot_offset = Vector2(50, 50)
 theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
 
-[node name="Chances_7" type="Label" parent="." unique_id=865753050]
+[node name="Chances_7" type="Label" parent="bg" unique_id=865753050]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 766.0
@@ -113,7 +113,7 @@ offset_bottom = 374.0
 pivot_offset = Vector2(50, 50)
 theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
 
-[node name="Chances_8" type="Label" parent="." unique_id=837708253]
+[node name="Chances_8" type="Label" parent="bg" unique_id=837708253]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 886.0
@@ -123,7 +123,7 @@ offset_bottom = 374.0
 pivot_offset = Vector2(50, 50)
 theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
 
-[node name="Chances_9" type="Label" parent="." unique_id=689684232]
+[node name="Chances_9" type="Label" parent="bg" unique_id=689684232]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 1006.0
