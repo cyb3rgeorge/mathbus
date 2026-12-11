@@ -7,8 +7,6 @@ extends Control
 @onready var answerBox: LineEdit = $AnswerBox
 @onready var countdown: Label = $CanvasLayer/Countdown
 
-var summary_scene = preload("res://scenes/summary.tscn")
-
 var timer: int = 60 # Supposed to be 60 but set differently for dev
 var question: String
 var answer: int
@@ -313,10 +311,5 @@ func _day_complete():
 	print(Global.correct)
 	print(Global.incorrect)
 	Global.day += 1
-	
-	await get_tree().create_timer(2.0).timeout
-	$Transition.show()
-	$AnimationPlayer.play("transition_out")
-	await $AnimationPlayer.animation_finished
-
+	var summary_scene = preload("res://scenes/summary.tscn")
 	get_tree().change_scene_to_packed(summary_scene)

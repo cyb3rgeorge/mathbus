@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://yvhvp6jbqhx7"]
+
+[ext_resource type="Script" path="res://intro.gd" id="1_s2ta7"]
+[ext_resource type="FontFile" path="res://Font-Regular.ttf" id="2_7a8ye"]
+[ext_resource type="AudioStream" path="res://ClickKeyboardSound.mp3" id="3_0a7ni"]
+[ext_resource type="StyleBox" path="res://button.tres" id="3_u2rf6"]
+[ext_resource type="StyleBox" path="res://input.tres" id="3_y6ycx"]
+[ext_resource type="StyleBox" path="res://pressed.tres" id="4_y6ycx"]
+[ext_resource type="StyleBox" path="res://hover.tres" id="5_dpxxx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u52xd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2y6nn"]
+
+[sub_resource type="Animation" id="Animation_y72e6"]
+resource_name = "Button_hide"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_u2rf6"]
+resource_name = "Button_show"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_y6ycx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Transition:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dpxxx"]
+resource_name = "transition"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_dk2oa"]
+resource_name = "transition_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dpxxx"]
+_data = {
+&"Button_hide": SubResource("Animation_y72e6"),
+&"Button_show": SubResource("Animation_u2rf6"),
+&"RESET": SubResource("Animation_y6ycx"),
+&"transition": SubResource("Animation_dpxxx"),
+&"transition_out": SubResource("Animation_dk2oa")
+}
+
+[node name="Intro" type="Control" unique_id=1512752318]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s2ta7")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=886081431]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=138783997]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.5
+offset_top = -46.0
+offset_right = 65.5
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Input" type="LineEdit" parent="VBoxContainer" unique_id=615678148]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_uneditable_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.7079658, 0.70796674, 0.7079661, 1)
+theme_override_fonts/font = ExtResource("2_7a8ye")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("3_y6ycx")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_u52xd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2y6nn")
+placeholder_text = "Type Your Name Here"
+alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1744607683]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_7a8ye")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("3_u2rf6")
+theme_override_styles/pressed = ExtResource("4_y6ycx")
+theme_override_styles/hover = ExtResource("5_dpxxx")
+text = "Submit"
+
+[node name="TypeSound" type="AudioStreamPlayer2D" parent="." unique_id=713167209]
+stream = ExtResource("3_0a7ni")
+
+[node name="Dialogue" type="Label" parent="." unique_id=1808087153]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -102.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_7a8ye")
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Transition" type="ColorRect" parent="." unique_id=1089992191]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1717428844]
+libraries/ = SubResource("AnimationLibrary_dpxxx")
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
