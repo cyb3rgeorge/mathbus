@@ -1,18 +1,19 @@
 extends Node
 
-var player_name = ""
+var player_name: String = ""
 var game_scene = preload("res://scenes/main.tscn")
 
-#daily
-var correct: int
-var incorrect: int
+# Totals 
 
-#total
 var total_correct: int
 var total_incorrect: int
+var total_assigned_questions: int
 
 
 # Day-to-day variables
+
+var correct: int
+var incorrect: int
 
 var answered_questions: int
 var assigned_questions: int
@@ -20,10 +21,6 @@ var assigned_questions: int
 var generate_questions_1: int
 var generate_questions_2: int
 var generate_questions_3: int
-
-var assigned_questions_1: int
-var assigned_questions_2: int
-var assigned_questions_3: int
 
 var correct_questions_1: int
 var correct_questions_2: int
@@ -33,7 +30,11 @@ var incorrect_questions_1: int
 var incorrect_questions_2: int
 var incorrect_questions_3: int
 
-var day = 1
+var assigned_questions_1: int
+var assigned_questions_2: int
+var assigned_questions_3: int
+
+var day: int = 4
 
 
 func resets():

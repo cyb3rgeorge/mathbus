@@ -6,13 +6,14 @@ signal button_pressed
 var tween: Tween
 var latest_char: int
 @onready var game_scene = preload("res://scenes/main.tscn")
-var correct_fraction: float = float(Global.correct)/float(Global.assigned_questions)
+var score: float = float(Global.correct)/float(Global.assigned_questions)
+var overall_score: float = float(Global.total_correct)/float(Global.total_assigned_questions)
 
 
 func _ready() -> void:
-	print(Global.correct)
-	print(Global.assigned_questions)
-	print(correct_fraction)
+	#print(Global.correct)
+	#print(Global.assigned_questions)
+	#print(correct_fraction)
 	$AnimationPlayer.play("transition")
 	await $AnimationPlayer.animation_finished
 	$Transition.hide()
@@ -23,16 +24,16 @@ func _ready() -> void:
 	else: 
 		await show_text($Dialogue, """Today, you did your math homework... """, 12.0)
 		await get_tree().create_timer(1.0).timeout
-		if correct_fraction < 0.2:
+		if score < 0.2:
 			await show_text($Dialogue, "TERRIBLE!!! You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect!", 12.0)
 			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
-		elif correct_fraction < 0.5:
+		elif score < 0.5:
 			await show_text($Dialogue, "MEDIOCRE. You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect.", 12.0)
 			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
-		elif correct_fraction < 0.8:
+		elif score < 0.8:
 			await show_text($Dialogue, "GOOD. You got " + str(Global.correct) + " correct and only " + str(Global.incorrect) + " incorrect!", 12.0)
 			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
-		elif correct_fraction < 1.0:
+		elif score < 1.0:
 			await show_text($Dialogue, "AWESOME! You got " + str(Global.correct) + " correct and only " + str(Global.incorrect) + " incorrect!", 12.0)
 			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
 		else:
@@ -42,10 +43,29 @@ func _ready() -> void:
 	$Transition.show()
 	$AnimationPlayer.play("transition_out")
 	await $AnimationPlayer.animation_finished
-	Global.resets()
 	
-	if Global.day >= 5:
-		print("//////////\nWEEK END\n//////////")
+	if Global.day > 5:
+		var grade: String
+		if score > 0.90:
+			grade = "A"
+		elif score > 0.80:
+			grade = "B"
+		elif score > 0.70:
+			grade = "C"
+		elif score > 0.60:
+			grade = "D"
+		else:
+			grade = "F"
+			
+		print(
+			"//////////\nWEEK END\n//////////",
+			"\nTotal Correct: ", Global.total_correct,
+			"\nTotal Incorrect: ", Global.total_incorrect,
+			"\nScore: ", overall_score*100, "%",
+			"\nGrade: ", grade
+			)
+	else:
+		Global.resets()
 	
 
 

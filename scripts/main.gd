@@ -7,7 +7,7 @@ extends Control
 @onready var answerBox: LineEdit = $AnswerBox
 @onready var countdown: Label = $CanvasLayer/Countdown
 
-var D_Summary_scene = preload("res://scenes/D_Summary.tscn")
+var d_summary_scene = preload("res://scenes/D_Summary.tscn")
 
 var timer: int = 60 # Supposed to be 60 but set differently for dev
 var question: String
@@ -18,7 +18,7 @@ var n1: int
 var n2: int
 var operationNumber: int
 var operation: String
-const operationType = ["+", "-", "x", "÷"]
+const OPERATION_TYPE = ["+", "-", "x", "÷"]
 var questionType: int = 0
 var amnesiaNumber: int = 0
 
@@ -39,6 +39,7 @@ const chance = {
 
 
 func _ready() -> void:
+	$AnimationPlayer.play("transition")
 	Global.answered_questions = 0
 	Global.assigned_questions = 0
 	#Global.incorrect_questions_1 = 3
@@ -105,7 +106,7 @@ func _generate_question_1():
 		_generate_question_1()
 		
 	operationNumber = numberGenerator.randi_range(0,1)
-	operation = operationType[operationNumber]
+	operation = OPERATION_TYPE[operationNumber]
 	#print(operation)
 	
 	if operationNumber == 0:
@@ -127,7 +128,7 @@ func _generate_question_2():
 	
 	n1 = numberGenerator.randi_range(-12, 12)
 	n2 = numberGenerator.randi_range(-12, 12)
-	operation = operationType[2]
+	operation = OPERATION_TYPE[2]
 	
 	answer = n1 * n2
 	
@@ -145,7 +146,7 @@ func _generate_question_3():
 	
 	n1 = numberGenerator.randi_range(-12, 12)
 	n2 = numberGenerator.randi_range(-12, 12)
-	operation = operationType[3]
+	operation = OPERATION_TYPE[3]
 	
 	var numerator = n1 * n2 # Make the product of the two values the numerator
 	var denominator = n1 # Make the 1st factor the denominator
@@ -170,6 +171,7 @@ func _generate_question_3():
 # Check for correct/incorrect answers and generate next question
 func _answer_confirmed(playerAnswer: String) -> void:
 	Global.answered_questions += 1
+	Global.answered_questions = clamp(Global.answered_questions, 0, Global.assigned_questions + amnesiaNumber)
 	nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions + amnesiaNumber)
 	# Check if the answer is correct
 	previousQuestion = question
@@ -303,8 +305,17 @@ func _day_complete():
 	Global.incorrect_questions_3 = Global.assigned_questions_3 - Global.correct_questions_3
 	Global.incorrect = Global.incorrect_questions_1 + Global.incorrect_questions_2 + Global.incorrect_questions_3
 	
+	Global.total_correct += Global.correct
+	Global.total_incorrect += Global.incorrect
+	Global.total_assigned_questions += Global.assigned_questions
+	
 	print("DAY COMPLETE")
 	print(Global.correct)
 	print(Global.incorrect)
 	Global.day += 1
-	get_tree().change_scene_to_packed(D_Summary_scene)
+	
+	await get_tree().create_timer(2.0).timeout
+	$Transition.show()
+	$AnimationPlayer.play("transition_out")
+	await $AnimationPlayer.animation_finished
+	get_tree().change_scene_to_packed(d_summary_scene)
