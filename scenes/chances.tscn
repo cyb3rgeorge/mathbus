@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://c0mr7y7e08o4m"]
+
+[ext_resource type="Script" uid="uid://cnq5bh5euokuf" path="res://scripts/chances.gd" id="1_fqyro"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgf08"]
+bg_color = Color(1, 1, 1, 0.62352943)
+
+[sub_resource type="Animation" id="Animation_mnyw1"]
+resource_name = "Box_enlarge"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Chances_1:custom_minimum_size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ku682"]
+_data = {
+&"Box_enlarge": SubResource("Animation_mnyw1")
+}
+
+[node name="Chances" type="Control" unique_id=449273026]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fqyro")
+
+[node name="bg" type="ColorRect" parent="." unique_id=402301084]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.29803923)
+
+[node name="Chances_1" type="Label" parent="." unique_id=1939333893]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 46.0
+offset_top = 274.0
+offset_right = 146.0
+offset_bottom = 374.0
+pivot_offset = Vector2(50, 50)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
+
+[node name="Chances_2" type="Label" parent="." unique_id=1127337423]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 166.0
+offset_top = 274.0
+offset_right = 266.0
+offset_bottom = 374.0
+pivot_offset = Vector2(50, 50)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
+
+[node name="Chances_3" type="Label" parent="." unique_id=679311076]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 286.0
+offset_top = 274.0
+offset_right = 386.0
+offset_bottom = 374.0
+pivot_offset = Vector2(50, 50)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
+
+[node name="Chances_4" type="Label" parent="." unique_id=597149341]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 406.0
+offset_top = 274.0
+offset_right = 506.0
+offset_bottom = 374.0
+pivot_offset = Vector2(50, 50)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
+
+[node name="Chances_5" type="Label" parent="." unique_id=1351898597]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 526.0
+offset_top = 274.0
+offset_right = 626.0
+offset_bottom = 374.0
+pivot_offset = Vector2(50, 50)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
+
+[node name="Chances_6" type="Label" parent="." unique_id=616591301]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 646.0
+offset_top = 274.0
+offset_right = 746.0
+offset_bottom = 374.0
+pivot_offset = Vector2(50, 50)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
+
+[node name="Chances_7" type="Label" parent="." unique_id=865753050]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 766.0
+offset_top = 274.0
+offset_right = 866.0
+offset_bottom = 374.0
+pivot_offset = Vector2(50, 50)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
+
+[node name="Chances_8" type="Label" parent="." unique_id=837708253]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 886.0
+offset_top = 274.0
+offset_right = 986.0
+offset_bottom = 374.0
+pivot_offset = Vector2(50, 50)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
+
+[node name="Chances_9" type="Label" parent="." unique_id=689684232]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 1006.0
+offset_top = 274.0
+offset_right = 1106.0
+offset_bottom = 374.0
+pivot_offset = Vector2(50, 50)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jgf08")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1048334354]
+libraries/ = SubResource("AnimationLibrary_ku682")
