@@ -1,6 +1,7 @@
 extends Node
 
 var player_name = ""
+var game_scene = preload("res://main.tscn")
 
 #daily
 var correct: int
@@ -34,3 +35,8 @@ var incorrect_questions_2: int
 var incorrect_questions_3: int
 
 var day = 1
+
+
+func resets():
+	get_tree().change_scene_to_packed(game_scene)
+	get_tree().reload_current_scene()

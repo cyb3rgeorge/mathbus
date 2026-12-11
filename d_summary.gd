@@ -5,7 +5,7 @@ signal button_pressed
 
 var tween: Tween
 var latest_char: int
-var game_scene = preload("res://main.tscn")
+@onready var game_scene = preload("res://main.tscn")
 var correct_percent = round(Global.correct/Global.assigned_questions * 100)
 
 func _ready() -> void:
@@ -35,7 +35,7 @@ func _ready() -> void:
 	$Transition.show()
 	$AnimationPlayer.play("transition_out")
 	await $AnimationPlayer.animation_finished
-	#get_tree().change_scene_to_packed(game_scene)
+	Global.resets()
 	
 
 
