@@ -227,6 +227,10 @@ func _on_chance_card_pressed() -> void:
 	#print(chanceNumber)
 	var chanceSelected = chance[chanceNumber][0]
 	print(chanceSelected)
+	$CanvasLayer/NOTICE.text = chanceSelected
+	$AnimationPlayer.play("Chance")
+	await $AnimationPlayer.animation_finished
+	$CanvasLayer/NOTICE.scale = Vector2(0, 0)
 	if chanceNumber <= 6:
 		timer += chance[chanceNumber][2]
 	elif chanceNumber <= 8:
