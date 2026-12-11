@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://1k3n3kuf2kwo" path="res://scripts/intro.gd" id="1_s2ta7"]
 [ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="2_7a8ye"]
-[ext_resource type="AudioStream" uid="uid://bodjqbkk4x5wd" path="res://media/ClickKeyboardSound.mp3" id="3_0a7ni"]
+[ext_resource type="AudioStream" uid="uid://bodjqbkk4x5wd" path="res://media/sounds/ClickKeyboardSound.mp3" id="3_0a7ni"]
 [ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="3_u2rf6"]
 [ext_resource type="StyleBox" uid="uid://iaxwf6lddcbq" path="res://resources/input.tres" id="3_y6ycx"]
 [ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="4_y6ycx"]
 [ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="5_dpxxx"]
+[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Intro.mp3" id="8_bu1yb"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u52xd"]
 
@@ -201,5 +202,10 @@ color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1717428844]
 libraries/ = SubResource("AnimationLibrary_dpxxx")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=995383322]
+stream = ExtResource("8_bu1yb")
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

@@ -8,6 +8,8 @@
 [ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="6_eb6dy"]
 [ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="7_trceg"]
 [ext_resource type="PackedScene" uid="uid://c0mr7y7e08o4m" path="res://scenes/chances.tscn" id="8_tipki"]
+[ext_resource type="AudioStream" uid="uid://cgtcqompkij23" path="res://media/music/BalloonGame.mp3" id="9_85g3d"]
+[ext_resource type="AudioStream" uid="uid://dni3fdickw8dm" path="res://media/sounds/ping.wav" id="10_choun"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
 bg_color = Color(0, 0, 0, 0.8039216)
@@ -279,7 +281,15 @@ visible = false
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=978402256]
 libraries/ = SubResource("AnimationLibrary_o6xl0")
 
-[connection signal="previous_question_exists" from="." to="CanvasLayer/Chances" method="_on_main_previous_question_exists"]
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=523574859]
+stream = ExtResource("9_85g3d")
+autoplay = true
+parameters/looping = true
+
+[node name="PingSound" type="AudioStreamPlayer2D" parent="." unique_id=887532151]
+stream = ExtResource("10_choun")
+volume_db = 24.0
+
 [connection signal="timeout" from="ShakeTimer" to="Camera2D" method="_on_shake_timer_timeout"]
 [connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]
 [connection signal="pressed" from="CanvasLayer/ChanceCard" to="CanvasLayer/Chances" method="_on_chance_card_pressed"]

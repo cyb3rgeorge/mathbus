@@ -9,7 +9,7 @@ var chanceNumber: int
 var chanceNode
 
 func _on_chance_card_pressed() -> void:
-	get_tree().paused = true
+	#get_tree().paused = true
 	$".".show()
 	number()
 	#print("Chance Node: " + str(chanceNode))
@@ -29,7 +29,7 @@ func _on_chance_card_pressed() -> void:
 		if x == chanceNode:
 			await get_tree().create_timer(0.4).timeout
 			chance_number_chosen.emit()
-			get_tree().paused = false
+			#get_tree().paused = false
 			$".".hide()
 		x.scale=Vector2(1,1)
 		x.add_theme_stylebox_override("normal", normal)

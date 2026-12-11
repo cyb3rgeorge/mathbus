@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://doctk5ipsis43"]
 
 [ext_resource type="Script" uid="uid://bamxupq6y2wg1" path="res://scripts/summary.gd" id="1_yv4wi"]
-[ext_resource type="AudioStream" uid="uid://bodjqbkk4x5wd" path="res://media/ClickKeyboardSound.mp3" id="2_7x5ch"]
+[ext_resource type="AudioStream" uid="uid://bodjqbkk4x5wd" path="res://media/sounds/ClickKeyboardSound.mp3" id="2_7x5ch"]
 [ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="3_yv4wi"]
 [ext_resource type="FontFile" uid="uid://duya1at4e3dqk" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Medium.ttf" id="4_eu5h2"]
 [ext_resource type="FontFile" uid="uid://daqo3fkimfosi" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Regular.ttf" id="5_v5d4c"]
 [ext_resource type="FontFile" uid="uid://c37gjj78emep2" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Bold.ttf" id="6_mesgp"]
+[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Intro.mp3" id="7_mesgp"]
+[ext_resource type="AudioStream" uid="uid://dr2qurqvuvbju" path="res://media/music/GoodEnding.mp3" id="8_72dwl"]
+[ext_resource type="AudioStream" uid="uid://decerqgiuhk3h" path="res://media/music/BadEnding.mp3" id="9_72dwl"]
 
 [sub_resource type="Animation" id="Animation_y6ycx"]
 length = 0.001
@@ -190,3 +193,13 @@ theme_override_font_sizes/font_size = 256
 text = "X"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SummaryMusic" type="AudioStreamPlayer2D" parent="." unique_id=154129307]
+stream = ExtResource("7_mesgp")
+autoplay = true
+
+[node name="GoodEndingMusic" type="AudioStreamPlayer2D" parent="." unique_id=379426554]
+stream = ExtResource("8_72dwl")
+
+[node name="BadEndingMusic" type="AudioStreamPlayer2D" parent="." unique_id=1544600413]
+stream = ExtResource("9_72dwl")

@@ -7,7 +7,9 @@ extends Control
 @onready var answerBox: LineEdit = $AnswerBox
 @onready var countdown: Label = $CanvasLayer/Countdown
 
-var timer: int = 60 # Supposed to be 60 but set differently for dev
+var summary_scene = preload("res://scenes/summary.tscn")
+
+var timer: int = 60
 var question: String
 var answer: int
 var previousQuestion: String
@@ -34,10 +36,6 @@ const chance = {
 
 
 func _ready() -> void:
-	$CanvasLayer/Transition.show()
-	$AnimationPlayer.play("transition")
-	await $AnimationPlayer.animation_finished
-	$CanvasLayer/Transition.hide()
 	Global.answered_questions = 0
 	Global.assigned_questions = 0
 	#Global.incorrect_questions_1 = 3
@@ -50,8 +48,9 @@ func _ready() -> void:
 	#_generate_question_3() 
 	
 	# Set number of questions to be generated
+	# May set to a different value for debugging
 	if Global.day == 1:
-		Global.generate_questions_1 = 3 # Set to a different value for debugging
+		Global.generate_questions_1 = 10 
 	elif Global.day == 2:
 		Global.generate_questions_1 = 10 + Global.incorrect_questions_1
 	elif Global.day == 3:
@@ -92,6 +91,11 @@ func _ready() -> void:
 		_generate_question_2()
 	elif Global.generate_questions_1 > 0:
 		_generate_question_1()
+		
+	$CanvasLayer/Transition.show()
+	$AnimationPlayer.play("transition")
+	await $AnimationPlayer.animation_finished
+	$CanvasLayer/Transition.hide()
 	
 	
 # Type 1 Question (additon or substraction between two integers)
@@ -168,6 +172,7 @@ func _generate_question_3():
 	
 # Check for correct/incorrect answers and generate next question
 func _answer_confirmed(playerAnswer: String) -> void:
+	$PingSound.play()
 	Global.answered_questions += 1
 	Global.answered_questions = clamp(Global.answered_questions, 0, Global.assigned_questions + amnesiaNumber)
 	nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions + amnesiaNumber)
@@ -229,6 +234,7 @@ func _incorrect():
 
 # Chance cards
 func _on_chances_chance_number_chosen() -> void:
+	$PingSound.play()
 	var chanceNumber = Global.chanceNumber 
 	#print(chanceNumber)
 	if chanceNumber <= 3:
@@ -307,7 +313,6 @@ func _day_complete():
 	print(Global.correct)
 	print(Global.incorrect)
 	Global.day += 1
-	var summary_scene = preload("res://scenes/summary.tscn")
 	$CanvasLayer/Transition.show()
 	$AnimationPlayer.play("transition_out")
 	await $AnimationPlayer.animation_finished

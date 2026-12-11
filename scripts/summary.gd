@@ -54,6 +54,7 @@ func _ready() -> void:
 	await $AnimationPlayer.animation_finished
 	
 	if Global.day > 5:
+		$SummaryMusic.stop()
 		$Dialogue.hide()
 		$AnimationPlayer.play("transition")
 		await $AnimationPlayer.animation_finished
@@ -65,14 +66,19 @@ func _ready() -> void:
 		var grade: String
 		if score > 0.90:
 			grade = "A"
+			$GoodEndingMusic.play()
 		elif score > 0.80:
 			grade = "B"
+			$GoodEndingMusic.play()
 		elif score > 0.70:
 			grade = "C"
+			$GoodEndingMusic.play()
 		elif score > 0.60:
 			grade = "D"
+			$GoodEndingMusic.play()
 		else:
 			grade = "F"
+			$BadEndingMusic.play()
 			
 		#print(
 			#"//////////\nWEEK END\n//////////",
