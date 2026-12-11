@@ -8,6 +8,9 @@
 [ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="6_eb6dy"]
 [ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="7_trceg"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0, 0, 0, 0.8039216)
+
 [sub_resource type="Animation" id="Animation_y6ycx"]
 length = 0.001
 tracks/0/type = "value"
@@ -61,9 +64,6 @@ _data = {
 &"transition_out": SubResource("Animation_dk2oa")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
-bg_color = Color(0, 0, 0, 0.8039216)
-
 [node name="Main" type="Control" unique_id=1311678205]
 layout_mode = 3
 anchors_preset = 15
@@ -72,6 +72,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_o6xl0")
+
+[node name="Transition" type="ColorRect" parent="." unique_id=1520944480]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
 
 [node name="bg" type="ColorRect" parent="." unique_id=12762574]
 layout_mode = 1
@@ -84,18 +93,6 @@ offset_right = 2427.0
 offset_bottom = 1381.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Transition" type="ColorRect" parent="." unique_id=1520944480]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=978402256]
-libraries/ = SubResource("AnimationLibrary_o6xl0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1107531636]
 position = Vector2(576, 324)
@@ -261,6 +258,9 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_5vw27")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=978402256]
+libraries/ = SubResource("AnimationLibrary_o6xl0")
 
 [connection signal="timeout" from="ShakeTimer" to="Camera2D" method="_on_shake_timer_timeout"]
 [connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]

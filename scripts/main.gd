@@ -7,7 +7,7 @@ extends Control
 @onready var answerBox: LineEdit = $AnswerBox
 @onready var countdown: Label = $CanvasLayer/Countdown
 
-var d_summary_scene = preload("res://scenes/D_Summary.tscn")
+var summary_scene = preload("res://scenes/summary.tscn")
 
 var timer: int = 60 # Supposed to be 60 but set differently for dev
 var question: String
@@ -162,7 +162,7 @@ func _generate_question_3():
 		#print("--------")
 		#print("Q: ", question)
 		#print("A: ", answer)
-		print("DENOMINATOR = 0 // REROLL")
+		#print("DENOMINATOR = 0 // REROLL")
 		_generate_question_3() #Regenerate question
 		
 	Global.generate_questions_3 -= 1
@@ -287,7 +287,7 @@ func _display_chance_event(chanceSelected):
 # Countdown
 func _on_countdown_timer_timeout() -> void:
 	timer -= 1
-	print("Countdown: ", timer, " s")
+	#print("Countdown: ", timer, " s")
 	countdown.text = str(timer)
 	if timer <= 0:
 		_day_complete()
@@ -318,4 +318,5 @@ func _day_complete():
 	$Transition.show()
 	$AnimationPlayer.play("transition_out")
 	await $AnimationPlayer.animation_finished
-	get_tree().change_scene_to_packed(d_summary_scene)
+
+	get_tree().change_scene_to_packed(summary_scene)

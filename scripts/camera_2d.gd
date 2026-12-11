@@ -2,7 +2,7 @@ extends Camera2D
 
 @onready var shakeTimer: Timer = $"../ShakeTimer"
 
-var SHAKE_ENABLED: bool = false
+var SHAKE_ENABLED: bool = true
 
 @export var decay: float = 0.5
 @export var max_offset: Vector2 = Vector2(1000, 700)
@@ -19,7 +19,6 @@ func _ready() -> void:
 	randomize()
 	if SHAKE_ENABLED:
 		shakeTimer.start()
-		_on_shake_timer_timeout()
 	
 func _on_shake_timer_timeout() -> void:
 	var randomEvent: float = numberGenerator.randf_range(0.0, 1.0)
