@@ -7,7 +7,6 @@
 [ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="5_ya4ey"]
 [ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="6_eb6dy"]
 [ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="7_trceg"]
-[ext_resource type="PackedScene" uid="uid://c0mr7y7e08o4m" path="res://scenes/chances.tscn" id="8_tipki"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
 bg_color = Color(0, 0, 0, 0.8039216)
@@ -272,8 +271,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
-
-[node name="Chances" parent="CanvasLayer" unique_id=449273026 instance=ExtResource("8_tipki")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=978402256]
 libraries/ = SubResource("AnimationLibrary_o6xl0")
