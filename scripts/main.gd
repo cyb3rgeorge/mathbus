@@ -37,7 +37,10 @@ const chance = {
 
 
 func _ready() -> void:
+	$CanvasLayer/Transition.show()
 	$AnimationPlayer.play("transition")
+	await $AnimationPlayer.animation_finished
+	$CanvasLayer/Transition.hide()
 	Global.answered_questions = 0
 	Global.assigned_questions = 0
 	#Global.incorrect_questions_1 = 3
@@ -312,4 +315,7 @@ func _day_complete():
 	print(Global.incorrect)
 	Global.day += 1
 	var summary_scene = preload("res://scenes/summary.tscn")
+	$CanvasLayer/Transition.show()
+	$AnimationPlayer.play("transition_out")
+	await $AnimationPlayer.animation_finished
 	get_tree().change_scene_to_packed(summary_scene)
