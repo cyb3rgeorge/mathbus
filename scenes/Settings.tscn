@@ -1,28 +1,28 @@
 [gd_scene format=3 uid="uid://h73ge8ymrju4"]
 
-[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="1_rbmmp"]
-[ext_resource type="Script" uid="uid://bwwytmgdk1r47" path="res://scripts/settings.gd" id="1_y661j"]
-[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Intro.mp3" id="2_i47rn"]
-[ext_resource type="Texture2D" uid="uid://buur375s613c1" path="res://media/music_on.png" id="3_8e7v8"]
-[ext_resource type="Texture2D" uid="uid://c8qtuhi7tem48" path="res://media/music_off.png" id="4_j1j16"]
-[ext_resource type="Texture2D" uid="uid://civtks713p7qm" path="res://media/slider.svg" id="5_y661j"]
-[ext_resource type="Texture2D" uid="uid://b8ncgp5e5iljy" path="res://media/tick.png" id="6_j1j16"]
-[ext_resource type="StyleBox" uid="uid://cs7twnbthcxx4" path="res://resources/slider.tres" id="8_y661j"]
-[ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="9_0xugd"]
-[ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="10_i0b0f"]
-[ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="11_nve26"]
+[ext_resource type="Script" uid="uid://bwwytmgdk1r47" path="res://scripts/settings.gd" id="1_uhhto"]
+[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="2_1g033"]
+[ext_resource type="AudioStream" uid="uid://cgtcqompkij23" path="res://media/music/BalloonGame.mp3" id="3_uhhto"]
+[ext_resource type="Texture2D" uid="uid://buur375s613c1" path="res://media/symbols/music_on.png" id="4_wqwn7"]
+[ext_resource type="Texture2D" uid="uid://c8qtuhi7tem48" path="res://media/symbols/music_off.png" id="5_oe2nd"]
+[ext_resource type="Texture2D" uid="uid://civtks713p7qm" path="res://media/symbols/slider.svg" id="6_uhhto"]
+[ext_resource type="Texture2D" uid="uid://b8ncgp5e5iljy" path="res://media/symbols/tick.png" id="7_1g033"]
+[ext_resource type="StyleBox" uid="uid://cs7twnbthcxx4" path="res://resources/slider.tres" id="8_6dbjw"]
+[ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="9_g5y2q"]
+[ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="10_k00b3"]
+[ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="11_aisiw"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jgf08"]
-texture = ExtResource("3_8e7v8")
+texture = ExtResource("4_wqwn7")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_liaft"]
-texture = ExtResource("4_j1j16")
+texture = ExtResource("5_oe2nd")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ba70"]
-texture = ExtResource("3_8e7v8")
+texture = ExtResource("4_wqwn7")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oej8g"]
-texture = ExtResource("4_j1j16")
+texture = ExtResource("5_oe2nd")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7gdst"]
 bg_color = Color(0.851769, 0.8517689, 0.85176885, 1)
@@ -93,7 +93,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_y661j")
+script = ExtResource("1_uhhto")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=14925118]
 layout_mode = 1
@@ -111,14 +111,14 @@ anchor_right = 1.0
 offset_bottom = 221.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("1_rbmmp")
+theme_override_fonts/font = ExtResource("2_1g033")
 theme_override_font_sizes/font_size = 150
 text = "Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2089398148]
-stream = ExtResource("2_i47rn")
+stream = ExtResource("3_uhhto")
 autoplay = true
 parameters/looping = true
 
@@ -147,12 +147,12 @@ toggle_mode = true
 [node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=267099685]
 custom_minimum_size = Vector2(500, 100)
 layout_mode = 2
-theme_override_icons/grabber = ExtResource("5_y661j")
-theme_override_icons/grabber_highlight = ExtResource("5_y661j")
-theme_override_icons/tick = ExtResource("6_j1j16")
+theme_override_icons/grabber = ExtResource("6_uhhto")
+theme_override_icons/grabber_highlight = ExtResource("6_uhhto")
+theme_override_icons/tick = ExtResource("7_1g033")
 theme_override_styles/slider = SubResource("StyleBoxFlat_7gdst")
-theme_override_styles/grabber_area = ExtResource("8_y661j")
-theme_override_styles/grabber_area_highlight = ExtResource("8_y661j")
+theme_override_styles/grabber_area = ExtResource("8_6dbjw")
+theme_override_styles/grabber_area_highlight = ExtResource("8_6dbjw")
 value = 50.0
 
 [node name="Back" type="Button" parent="." unique_id=1032806821]
@@ -166,11 +166,11 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("1_rbmmp")
+theme_override_fonts/font = ExtResource("2_1g033")
 theme_override_font_sizes/font_size = 50
-theme_override_styles/normal = ExtResource("9_0xugd")
-theme_override_styles/pressed = ExtResource("10_i0b0f")
-theme_override_styles/hover = ExtResource("11_nve26")
+theme_override_styles/normal = ExtResource("9_g5y2q")
+theme_override_styles/pressed = ExtResource("10_k00b3")
+theme_override_styles/hover = ExtResource("11_aisiw")
 text = "Back"
 
 [node name="Transition" type="ColorRect" parent="." unique_id=1132769121]

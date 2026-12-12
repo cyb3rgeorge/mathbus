@@ -10,6 +10,7 @@ var game_scene = preload("res://scenes/main.tscn")
 
 func _ready() -> void:
 	$AudioStreamPlayer2D.volume_linear = Global.sound_volume / 100.0
+	$TypeSound.volume_linear = Global.sound_volume / 100.0
 	$AnimationPlayer.play("transition")
 	await $AnimationPlayer.animation_finished
 	$Transition.hide()

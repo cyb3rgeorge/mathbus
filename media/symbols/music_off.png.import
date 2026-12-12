@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8ncgp5e5iljy"
-path="res://.godot/imported/tick.png-2bb3bee263abff1a26667d536a0e220f.ctex"
+uid="uid://c8qtuhi7tem48"
+path="res://.godot/imported/music_off.png-e9b7aa12b88a2cbf30616f12b8cead28.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://media/tick.png"
-dest_files=["res://.godot/imported/tick.png-2bb3bee263abff1a26667d536a0e220f.ctex"]
+source_file="res://media/symbols/music_off.png"
+dest_files=["res://.godot/imported/music_off.png-e9b7aa12b88a2cbf30616f12b8cead28.ctex"]
 
 [params]
 

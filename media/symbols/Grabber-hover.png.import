@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://civtks713p7qm"
-path="res://.godot/imported/slider.svg-6115d69c277e5ad603a94883b662373c.ctex"
+uid="uid://c1tjnw1fj4sil"
+path="res://.godot/imported/Grabber-hover.png-fb1ec3a57b7d29a69d13e20e88bb7df1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://media/slider.svg"
-dest_files=["res://.godot/imported/slider.svg-6115d69c277e5ad603a94883b662373c.ctex"]
+source_file="res://media/symbols/Grabber-hover.png"
+dest_files=["res://.godot/imported/Grabber-hover.png-fb1ec3a57b7d29a69d13e20e88bb7df1.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

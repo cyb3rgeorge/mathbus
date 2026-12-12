@@ -2,10 +2,10 @@ extends Control
 
 var menu_scene = preload("res://scenes/menu.tscn")
 
-func _ready() -> void:
-	$AnimationPlayer.play("transition")
-	await $AnimationPlayer.animation_finished
-	$Transition.hide()
+#func _ready() -> void:
+	#$AnimationPlayer.play("transition")
+	#await $AnimationPlayer.animation_finished
+	#$Transition.hide()
 	
 func _process(delta: float) -> void:
 	$AudioStreamPlayer2D.volume_linear = Global.sound_volume / 100.0
@@ -27,7 +27,7 @@ func _on_h_slider_value_changed(value: float) -> void:
 		$HBoxContainer/Button.button_pressed = false
 
 func _on_back_pressed() -> void:
-	$Transition.show()
-	$AnimationPlayer.play("transition")
-	await $AnimationPlayer.animation_finished
+	#$Transition.show()
+	#$AnimationPlayer.play("transition")
+	#await $AnimationPlayer.animation_finished
 	get_tree().change_scene_to_packed(menu_scene)

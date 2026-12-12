@@ -171,7 +171,7 @@ theme_override_styles/pressed = ExtResource("5_70i5f")
 theme_override_styles/hover = ExtResource("6_mj5lg")
 text = "Settings"
 
-[node name="Credit" type="Button" parent="VBoxContainer" unique_id=1917422771]
+[node name="Credits" type="Button" parent="VBoxContainer" unique_id=1917422771]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -183,7 +183,7 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = ExtResource("4_i6lef")
 theme_override_styles/pressed = ExtResource("5_70i5f")
 theme_override_styles/hover = ExtResource("6_mj5lg")
-text = "Credit"
+text = "Credits"
 
 [node name="Transition" type="ColorRect" parent="." unique_id=1816684066]
 visible = false
@@ -205,4 +205,5 @@ parameters/looping = true
 
 [connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/Credits" to="." method="_on_credits_pressed"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]

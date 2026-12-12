@@ -38,6 +38,7 @@ const chance = {
 
 func _ready() -> void:
 	$AudioStreamPlayer2D.volume_linear = Global.sound_volume / 100.0
+	$PingSound.volume_linear = Global.sound_volume / 100.0
 	#print("Day ", Global.day)
 	Global.answered_questions = 0
 	Global.assigned_questions = 0
@@ -53,7 +54,7 @@ func _ready() -> void:
 	# Set number of questions to be generated
 	# May set to a different value for debugging
 	if Global.day == 1:
-		Global.generate_questions_3 = 10 
+		Global.generate_questions_1 = 10 
 	elif Global.day == 2:
 		Global.generate_questions_1 = 10 + Global.incorrect_questions_1
 	elif Global.day == 3:

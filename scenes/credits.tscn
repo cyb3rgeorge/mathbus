@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://ddpfvyh42qrk5"]
+
+[ext_resource type="Script" uid="uid://dbrslwfyirs0l" path="res://scenes/credits.gd" id="1_c6kru"]
+[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="2_qbfqv"]
+[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Intro.mp3" id="3_qbfqv"]
+[ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="9_f3h2w"]
+[ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="10_e4uir"]
+[ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="11_g801i"]
+
+[sub_resource type="Animation" id="Animation_l48gv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kk3ma"]
+resource_name = "transition"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_nrnbx"]
+resource_name = "transition out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0xugd"]
+_data = {
+&"RESET": SubResource("Animation_l48gv"),
+&"transition": SubResource("Animation_kk3ma"),
+&"transition out": SubResource("Animation_nrnbx")
+}
+
+[node name="Credits" type="Control" unique_id=616025911]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c6kru")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=14925118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="." unique_id=1715123949]
+custom_minimum_size = Vector2(750, 0)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 221.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_qbfqv")
+theme_override_font_sizes/font_size = 150
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CreditsList" type="Label" parent="." unique_id=1684850923]
+custom_minimum_size = Vector2(750, 0)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 1.0
+offset_top = 167.0
+offset_right = 1.0
+offset_bottom = 642.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -16
+theme_override_fonts/font = ExtResource("2_qbfqv")
+theme_override_font_sizes/font_size = 50
+text = "By George (github.com/cyb3rgeorge) 
+and Xin Bing (github.com/xinbinglim)
+
+
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2089398148]
+stream = ExtResource("3_qbfqv")
+autoplay = true
+parameters/looping = true
+
+[node name="Back" type="Button" parent="." unique_id=1032806821]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 550.0
+offset_right = 220.0
+offset_bottom = 628.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_qbfqv")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = ExtResource("9_f3h2w")
+theme_override_styles/pressed = ExtResource("10_e4uir")
+theme_override_styles/hover = ExtResource("11_g801i")
+text = "Back"
+
+[node name="Transition" type="ColorRect" parent="." unique_id=1132769121]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1814394422]
+libraries/ = SubResource("AnimationLibrary_0xugd")
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

@@ -14,9 +14,6 @@
 [ext_resource type="AudioStream" uid="uid://dni3fdickw8dm" path="res://media/sounds/ping.wav" id="10_choun"]
 [ext_resource type="Texture2D" uid="uid://dmnynx5grr4h1" path="res://media/paper.png" id="13_trceg"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
-bg_color = Color(0, 0, 0, 0.8039216)
-
 [sub_resource type="Animation" id="Animation_y6ycx"]
 length = 0.001
 tracks/0/type = "value"
@@ -34,18 +31,6 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_o6xl0"]
 resource_name = "chance"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/NOTICE:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.3),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_dpxxx"]
 resource_name = "transition"
@@ -244,28 +229,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
 metadata/_edit_use_anchors_ = true
-
-[node name="NOTICE" type="Label" parent="CanvasLayer" unique_id=575734756]
-custom_minimum_size = Vector2(500, 100)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -50.0
-offset_right = 250.0
-offset_bottom = 50.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1e-05, 1e-05)
-pivot_offset = Vector2(250, 50)
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("3_o6xl0")
-theme_override_font_sizes/font_size = 50
-theme_override_styles/normal = SubResource("StyleBoxFlat_5vw27")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Transition" type="ColorRect" parent="CanvasLayer" unique_id=1520944480]
 visible = false

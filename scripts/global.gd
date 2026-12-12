@@ -2,7 +2,8 @@ extends Node
 
 var player_name: String = ""
 var game_scene = preload("res://scenes/main.tscn")
-var sound_volume = 100.0
+#var sound_volume: float = 100.0
+var sound_volume: float = 0.0
 
 # Totals 
 

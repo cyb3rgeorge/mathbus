@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buur375s613c1"
-path="res://.godot/imported/music_on.png-08286b533d4f8f024ba0b8245de74c5b.ctex"
+uid="uid://cefdfl111kmrr"
+path="res://.godot/imported/Grabber.png-1b6966ce4d7feb7ec7da865edc7d68c2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://media/music_on.png"
-dest_files=["res://.godot/imported/music_on.png-08286b533d4f8f024ba0b8245de74c5b.ctex"]
+source_file="res://media/symbols/Grabber.png"
+dest_files=["res://.godot/imported/Grabber.png-1b6966ce4d7feb7ec7da865edc7d68c2.ctex"]
 
 [params]
 
