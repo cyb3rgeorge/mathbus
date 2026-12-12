@@ -3,13 +3,16 @@
 [ext_resource type="Script" uid="uid://bmnq0xaqnlh0x" path="res://scripts/main.gd" id="1_o6xl0"]
 [ext_resource type="Script" uid="uid://bf7oip8gflf61" path="res://scripts/camera_2d.gd" id="2_o6xl0"]
 [ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="3_o6xl0"]
+[ext_resource type="FontFile" uid="uid://duya1at4e3dqk" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Medium.ttf" id="3_trceg"]
+[ext_resource type="FontFile" uid="uid://daqo3fkimfosi" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Regular.ttf" id="4_a8y0u"]
 [ext_resource type="StyleBox" uid="uid://iaxwf6lddcbq" path="res://resources/input.tres" id="4_choun"]
 [ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="5_ya4ey"]
 [ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="6_eb6dy"]
 [ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="7_trceg"]
 [ext_resource type="PackedScene" uid="uid://c0mr7y7e08o4m" path="res://scenes/chances.tscn" id="8_tipki"]
-[ext_resource type="AudioStream" uid="uid://cgtcqompkij23" path="res://media/music/BalloonGame.mp3" id="9_85g3d"]
+[ext_resource type="AudioStream" uid="uid://dsnqw11mn1ux3" path="res://media/music/GoCart.mp3" id="9_choun"]
 [ext_resource type="AudioStream" uid="uid://dni3fdickw8dm" path="res://media/sounds/ping.wav" id="10_choun"]
+[ext_resource type="Texture2D" uid="uid://dmnynx5grr4h1" path="res://media/paper.png" id="13_trceg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
 bg_color = Color(0, 0, 0, 0.8039216)
@@ -109,20 +112,13 @@ position = Vector2(576, 324)
 script = ExtResource("2_o6xl0")
 metadata/_edit_group_ = true
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1334084118]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -163.0
-offset_top = -194.0
-offset_right = 163.0
-offset_bottom = 191.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.96024394, 0.96024394, 0.96024394, 1)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=261009114]
+layout_mode = 0
+offset_left = 391.0
+offset_top = 102.0
+offset_right = 765.0
+offset_bottom = 553.0
+texture = ExtResource("13_trceg")
 
 [node name="Topic" type="Label" parent="." unique_id=1019990503]
 layout_mode = 1
@@ -138,6 +134,7 @@ offset_bottom = -142.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_trceg")
 theme_override_font_sizes/font_size = 25
 text = "Math Exercise: Day X"
 vertical_alignment = 1
@@ -157,6 +154,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("4_a8y0u")
 theme_override_font_sizes/font_size = 20
 text = "Name:
 X/X Complete"
@@ -169,13 +167,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -132.0
-offset_top = -108.0
-offset_right = 132.0
-offset_bottom = 56.0
+offset_left = -171.0
+offset_top = -95.0
+offset_right = 171.0
+offset_bottom = 69.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_a8y0u")
 theme_override_font_sizes/font_size = 64
 text = "Question"
 horizontal_alignment = 1
@@ -199,6 +198,7 @@ size_flags_vertical = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_placeholder_color = Color(0.56095445, 0.56095535, 0.5609545, 1)
 theme_override_colors/caret_color = Color(0.58103263, 0.5810328, 0.5810338, 1)
+theme_override_fonts/font = ExtResource("4_a8y0u")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = ExtResource("4_choun")
 theme_override_styles/read_only = ExtResource("4_choun")
@@ -237,6 +237,7 @@ offset_top = -289.0
 offset_right = -318.0
 offset_bottom = -114.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_trceg")
 theme_override_font_sizes/font_size = 128
 text = "60"
 horizontal_alignment = 1
@@ -282,7 +283,7 @@ visible = false
 libraries/ = SubResource("AnimationLibrary_o6xl0")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=523574859]
-stream = ExtResource("9_85g3d")
+stream = ExtResource("9_choun")
 autoplay = true
 parameters/looping = true
 

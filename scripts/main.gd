@@ -22,6 +22,7 @@ const OPERATION_TYPE = ["+", "-", "x", "÷"]
 var questionType: int = 0
 var amnesiaNumber: int = 0
 
+var dayCompleted: bool = false
 var numberGenerator = RandomNumberGenerator.new()
 
 const chance = {
@@ -36,6 +37,7 @@ const chance = {
 
 
 func _ready() -> void:
+	#print("Day ", Global.day)
 	Global.answered_questions = 0
 	Global.assigned_questions = 0
 	#Global.incorrect_questions_1 = 3
@@ -78,9 +80,9 @@ func _ready() -> void:
 	Global.incorrect_questions_2 = 0
 	Global.incorrect_questions_3 = 0
 	
-	print("1: ", Global.generate_questions_1)
-	print("2: ", Global.generate_questions_2)
-	print("3: ", Global.generate_questions_3)
+	#print("1: ", Global.generate_questions_1)
+	#print("2: ", Global.generate_questions_2)
+	#print("3: ", Global.generate_questions_3)
 	
 	nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions)
 	
@@ -92,11 +94,15 @@ func _ready() -> void:
 	elif Global.generate_questions_1 > 0:
 		_generate_question_1()
 		
+	answerBox.grab_focus()
 	$CanvasLayer/Transition.show()
 	$AnimationPlayer.play("transition")
 	await $AnimationPlayer.animation_finished
 	$CanvasLayer/Transition.hide()
 	
+	
+func _process(delta: float) -> void:
+	answerBox.grab_focus()
 	
 # Type 1 Question (additon or substraction between two integers)
 func _generate_question_1():
@@ -192,6 +198,7 @@ func _answer_confirmed(playerAnswer: String) -> void:
 		else:
 			_incorrect()
 		
+	
 	#print("1: ", Global.generate_questions_1)
 	#print("2: ", Global.generate_questions_2)
 	#print("3: ", Global.generate_questions_3)
@@ -204,7 +211,7 @@ func _answer_confirmed(playerAnswer: String) -> void:
 	elif Global.generate_questions_1 > 0:
 		_generate_question_1()
 
-	if Global.answered_questions == (Global.assigned_questions + amnesiaNumber):
+	if Global.answered_questions == (Global.assigned_questions + amnesiaNumber) and not dayCompleted:
 		_day_complete()
 	
 func _correct():
@@ -272,8 +279,9 @@ func _on_chances_chance_number_chosen() -> void:
 		else:
 			pass
 			
+	#print("Day ", Global.day)
 	timer = clamp(timer, 0, 600)
-	if timer <= 0:
+	if timer <= 0 and not dayCompleted:
 		_day_complete()
 
 
@@ -295,6 +303,7 @@ func _on_countdown_timer_timeout() -> void:
 
 # Scene transition
 func _day_complete():
+	dayCompleted = true
 	# Calculate number of correct questions
 	Global.correct = Global.correct_questions_1 + Global.correct_questions_2 + Global.correct_questions_3
 	
@@ -316,4 +325,7 @@ func _day_complete():
 	$CanvasLayer/Transition.show()
 	$AnimationPlayer.play("transition_out")
 	await $AnimationPlayer.animation_finished
-	get_tree().change_scene_to_packed(summary_scene)
+	#print(summary_scene)
+	#print("Day ", Global.day)
+	get_tree().change_scene_to_packed.call_deferred(summary_scene)
+	

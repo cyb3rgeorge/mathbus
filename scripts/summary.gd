@@ -20,6 +20,7 @@ func _ready() -> void:
 	await get_tree().create_timer(0.7).timeout
 	if Global.answered_questions == 0:
 		await show_text($Dialogue, """Today, you didn't do any homework! You get scolded... """, 12.0)
+		await get_tree().create_timer(1.0).timeout
 		if Global.day > 5: 
 			await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
 		else:
@@ -29,21 +30,25 @@ func _ready() -> void:
 		await get_tree().create_timer(1.0).timeout
 		if score < 0.3:
 			await show_text($Dialogue, "TERRIBLE!!! You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect!", 12.0)
+			await get_tree().create_timer(1.0).timeout
 			if Global.day > 5: 
 				await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
 			else:
 				await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
 		elif score < 0.6:
 			await show_text($Dialogue, "MEDIOCRE. You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect.", 12.0)
+			await get_tree().create_timer(1.0).timeout
 			if Global.day > 5: 
 				await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
 			else:
 				await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
 		elif score < 0.8:
 			await show_text($Dialogue, "GOOD. You got " + str(Global.correct) + " correct and only " + str(Global.incorrect) + " incorrect!", 12.0)
+			await get_tree().create_timer(1.0).timeout
 			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
 		elif score < 1.0:
 			await show_text($Dialogue, "AWESOME! You got " + str(Global.correct) + " correct and only " + str(Global.incorrect) + " incorrect!", 12.0)
+			await get_tree().create_timer(1.0).timeout
 			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
 		else:
 			await show_text($Dialogue, "WOWZERS! You have a perfect score!", 12.0)
@@ -52,13 +57,14 @@ func _ready() -> void:
 	$Transition.show()
 	$AnimationPlayer.play("transition_out")
 	await $AnimationPlayer.animation_finished
+	#print("Day ", Global.day)
 	
 	if Global.day > 5:
 		$SummaryMusic.stop()
 		$Dialogue.hide()
 		$AnimationPlayer.play("transition")
 		await $AnimationPlayer.animation_finished
-		$ColorRect2.show()
+		$TextureRect.show()
 		$SummaryTitle.show()
 		$Summary.show()
 		$Grade.show()

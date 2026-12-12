@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bamxupq6y2wg1" path="res://scripts/summary.gd" id="1_yv4wi"]
 [ext_resource type="AudioStream" uid="uid://bodjqbkk4x5wd" path="res://media/sounds/ClickKeyboardSound.mp3" id="2_7x5ch"]
 [ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="3_yv4wi"]
+[ext_resource type="Texture2D" uid="uid://dmnynx5grr4h1" path="res://media/paper.png" id="4_4w2ew"]
 [ext_resource type="FontFile" uid="uid://duya1at4e3dqk" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Medium.ttf" id="4_eu5h2"]
 [ext_resource type="FontFile" uid="uid://daqo3fkimfosi" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Regular.ttf" id="5_v5d4c"]
 [ext_resource type="FontFile" uid="uid://c37gjj78emep2" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Bold.ttf" id="6_mesgp"]
@@ -112,21 +113,14 @@ color = Color(0, 0, 0, 1)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1049985733]
 libraries/ = SubResource("AnimationLibrary_h2qnt")
 
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=605452601]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=904565552]
 visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -163.0
-offset_top = -194.0
-offset_right = 163.0
-offset_bottom = 191.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.96024394, 0.96024394, 0.96024394, 1)
+layout_mode = 0
+offset_left = 392.0
+offset_top = 97.0
+offset_right = 766.0
+offset_bottom = 548.0
+texture = ExtResource("4_4w2ew")
 
 [node name="SummaryTitle" type="Label" parent="." unique_id=843348961]
 visible = false

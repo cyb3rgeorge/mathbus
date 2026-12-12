@@ -15,6 +15,7 @@ func _ready() -> void:
 	await show_text($Dialogue, "What's your name?", 10.0)
 	await get_tree().create_timer(0.7).timeout
 	$VBoxContainer.show()
+	$VBoxContainer/Input.grab_focus()
 	get_node("AnimationPlayer").play("Button_show")
 	await button_pressed
 	get_node("AnimationPlayer").play("Button_hide")
