@@ -53,7 +53,7 @@ func _ready() -> void:
 	# Set number of questions to be generated
 	# May set to a different value for debugging
 	if Global.day == 1:
-		Global.generate_questions_1 = 10 
+		Global.generate_questions_3 = 10 
 	elif Global.day == 2:
 		Global.generate_questions_1 = 10 + Global.incorrect_questions_1
 	elif Global.day == 3:
@@ -119,7 +119,15 @@ func _generate_question_1():
 	elif operationNumber == 1:
 		answer = n1 - n2
 	
-	question = str(n1) + " " + operation + " " + str(n2)
+	if n1 < 0 and n2 < 0:
+		question = "(" + str(n1) + ")" + " " + operation + " " + "(" + str(n2) + ")"
+	elif n2 < 0:
+		question =  str(n1) + " " + operation + " " + "(" + str(n2) + ")"
+	elif n1 < 0:
+		question = "(" + str(n1) + ")" + " " + operation + " " + str(n2)
+	else:
+		question =  str(n1) + " " + operation + " " + str(n2)
+	
 	questionBox.text = question
 	print("--------")
 	print("Q: ", question)
@@ -137,7 +145,15 @@ func _generate_question_2():
 	
 	answer = n1 * n2
 	
-	question = str(n1) + " " + operation + " " + str(n2)
+	if n1 < 0 and n2 < 0:
+		question = "(" + str(n1) + ")" + " " + operation + " " + "(" + str(n2) + ")"
+	elif n2 < 0:
+		question =  str(n1) + " " + operation + " " + "(" + str(n2) + ")"
+	elif n1 < 0:
+		question = "(" + str(n1) + ")" + " " + operation + " " + str(n2)
+	else:
+		question =  str(n1) + " " + operation + " " + str(n2)
+
 	questionBox.text = question
 	print("--------")
 	print("Q: ", question)
@@ -158,7 +174,14 @@ func _generate_question_3():
 	
 	if denominator != 0:
 		answer = numerator / denominator
-		question = str(numerator) + " " + operation + " " + str(denominator)
+		if numerator < 0 and denominator < 0:
+			question = "(" + str(numerator) + ")" + " " + operation + " " + "(" + str(denominator) + ")"
+		elif denominator < 0:
+			question =  str(numerator) + " " + operation + " " + "(" + str(denominator) + ")"
+		elif numerator < 0:
+			question = "(" + str(numerator) + ")" + " " + operation + " " + str(denominator)
+		else:
+			question =  str(numerator) + " " + operation + " " + str(denominator)
 		questionBox.text = question
 		print("--------")
 		print("Q: ", question)
