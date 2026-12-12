@@ -94,15 +94,11 @@ func _ready() -> void:
 	elif Global.generate_questions_1 > 0:
 		_generate_question_1()
 		
-	answerBox.grab_focus()
 	$CanvasLayer/Transition.show()
 	$AnimationPlayer.play("transition")
 	await $AnimationPlayer.animation_finished
 	$CanvasLayer/Transition.hide()
-	
-	
-func _process(delta: float) -> void:
-	answerBox.grab_focus()
+
 	
 # Type 1 Question (additon or substraction between two integers)
 func _generate_question_1():
@@ -297,7 +293,7 @@ func _on_countdown_timer_timeout() -> void:
 	timer -= 1
 	#print("Countdown: ", timer, " s")
 	countdown.text = str(timer)
-	if timer <= 0:
+	if timer <= 0 and not dayCompleted:
 		_day_complete()
 
 

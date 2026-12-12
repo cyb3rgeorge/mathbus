@@ -22,9 +22,15 @@ func _ready() -> void:
 	await get_node("AnimationPlayer").animation_finished
 	$VBoxContainer/Button.hide()
 	Global.player_name = $VBoxContainer/Input.text
-	await show_text($Dialogue, """holly crap ...  i have my math homework. . .""", 12.0)
+	await show_text($Dialogue, """Oh well, another Monday...""", 12.0)
 	await get_tree().create_timer(2.0).timeout
-	await show_text($Dialogue, """even worse. . . i have to do it on the BUS""", 12.0)
+	await show_text($Dialogue, """Wait... do I have math homework??""", 12.0)
+	await get_tree().create_timer(2.0).timeout
+	await show_text($Dialogue, """OH NO! I DO!!""", 12.0)
+	await get_tree().create_timer(2.0).timeout
+	await show_text($Dialogue, """Guess that I'll have to do it on the way there...""", 12.0)
+	await get_tree().create_timer(2.0).timeout
+	await show_text($Dialogue, """...on the BUS??!!?""", 12.0)
 	await get_tree().create_timer(2.0).timeout
 	$Transition.show()
 	$AnimationPlayer.play("transition_out")
