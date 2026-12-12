@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://h73ge8ymrju4"]
+
+[ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="1_rbmmp"]
+[ext_resource type="Script" uid="uid://bwwytmgdk1r47" path="res://scripts/settings.gd" id="1_y661j"]
+[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Intro.mp3" id="2_i47rn"]
+[ext_resource type="Texture2D" uid="uid://buur375s613c1" path="res://media/music_on.png" id="3_8e7v8"]
+[ext_resource type="Texture2D" uid="uid://c8qtuhi7tem48" path="res://media/music_off.png" id="4_j1j16"]
+[ext_resource type="Texture2D" uid="uid://civtks713p7qm" path="res://media/slider.svg" id="5_y661j"]
+[ext_resource type="Texture2D" uid="uid://b8ncgp5e5iljy" path="res://media/tick.png" id="6_j1j16"]
+[ext_resource type="StyleBox" uid="uid://cs7twnbthcxx4" path="res://resources/slider.tres" id="8_y661j"]
+[ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="9_0xugd"]
+[ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="10_i0b0f"]
+[ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="11_nve26"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jgf08"]
+texture = ExtResource("3_8e7v8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_liaft"]
+texture = ExtResource("4_j1j16")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ba70"]
+texture = ExtResource("3_8e7v8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oej8g"]
+texture = ExtResource("4_j1j16")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7gdst"]
+bg_color = Color(0.851769, 0.8517689, 0.85176885, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="Animation" id="Animation_l48gv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kk3ma"]
+resource_name = "transition"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_nrnbx"]
+resource_name = "transition out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Transition:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0xugd"]
+_data = {
+&"RESET": SubResource("Animation_l48gv"),
+&"transition": SubResource("Animation_kk3ma"),
+&"transition out": SubResource("Animation_nrnbx")
+}
+
+[node name="Settings" type="Control" unique_id=616025911]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y661j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=14925118]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="." unique_id=1715123949]
+custom_minimum_size = Vector2(750, 0)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 221.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_rbmmp")
+theme_override_font_sizes/font_size = 150
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2089398148]
+stream = ExtResource("2_i47rn")
+autoplay = true
+parameters/looping = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1588001031]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -50.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=57385465]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_jgf08")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_liaft")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3ba70")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_oej8g")
+toggle_mode = true
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=267099685]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+theme_override_icons/grabber = ExtResource("5_y661j")
+theme_override_icons/grabber_highlight = ExtResource("5_y661j")
+theme_override_icons/tick = ExtResource("6_j1j16")
+theme_override_styles/slider = SubResource("StyleBoxFlat_7gdst")
+theme_override_styles/grabber_area = ExtResource("8_y661j")
+theme_override_styles/grabber_area_highlight = ExtResource("8_y661j")
+value = 50.0
+
+[node name="Back" type="Button" parent="." unique_id=1032806821]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 550.0
+offset_right = 220.0
+offset_bottom = 628.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_rbmmp")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = ExtResource("9_0xugd")
+theme_override_styles/pressed = ExtResource("10_i0b0f")
+theme_override_styles/hover = ExtResource("11_nve26")
+text = "Back"
+
+[node name="Transition" type="ColorRect" parent="." unique_id=1132769121]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1814394422]
+libraries/ = SubResource("AnimationLibrary_0xugd")
+
+[connection signal="toggled" from="HBoxContainer/Button" to="." method="_on_button_toggled"]
+[connection signal="value_changed" from="HBoxContainer/HSlider" to="." method="_on_h_slider_value_changed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

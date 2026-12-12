@@ -9,6 +9,7 @@ var player_name: String
 var game_scene = preload("res://scenes/main.tscn")
 
 func _ready() -> void:
+	$AudioStreamPlayer2D.volume_linear = Global.sound_volume / 100.0
 	$AnimationPlayer.play("transition")
 	await $AnimationPlayer.animation_finished
 	$Transition.hide()
@@ -23,6 +24,8 @@ func _ready() -> void:
 	$VBoxContainer/Button.hide()
 	Global.player_name = $VBoxContainer/Input.text
 	await show_text($Dialogue, """holly crap ...  i have my math homework. . .""", 12.0)
+	await get_tree().create_timer(2.0).timeout
+	await show_text($Dialogue, """even worse. . . i have to do it on the BUS""", 12.0)
 	await get_tree().create_timer(2.0).timeout
 	await show_text($Dialogue, """even worse. . . i have to do it on the BUS""", 12.0)
 	await get_tree().create_timer(2.0).timeout

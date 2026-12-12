@@ -2,6 +2,7 @@ extends Node
 
 var player_name: String = ""
 var game_scene = preload("res://scenes/main.tscn")
+var sound_volume = 100.0
 
 # Totals 
 
@@ -42,3 +43,6 @@ var day: int = 1
 func resets():
 	get_tree().change_scene_to_packed(game_scene)
 	get_tree().reload_current_scene()
+
+func music(volume: float):
+	sound_volume = volume

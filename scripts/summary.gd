@@ -11,6 +11,7 @@ var overall_score: float = float(Global.total_correct)/float(Global.total_assign
 
 
 func _ready() -> void:
+	$AudioStreamPlayer2D.volume_linear = Global.sound_volume / 100.0
 	#print(Global.correct)
 	#print(Global.assigned_questions)
 	#print(correct_fraction)

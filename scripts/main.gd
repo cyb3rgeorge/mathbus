@@ -37,6 +37,7 @@ const chance = {
 
 
 func _ready() -> void:
+	$AudioStreamPlayer2D.volume_linear = Global.sound_volume / 100.0
 	#print("Day ", Global.day)
 	Global.answered_questions = 0
 	Global.assigned_questions = 0
