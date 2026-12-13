@@ -9,6 +9,7 @@ var menu_scene = preload("res://scenes/menu.tscn")
 	
 func _process(delta: float) -> void:
 	$AudioStreamPlayer2D.volume_linear = Global.sound_volume / 100.0
+	$HBoxContainer/HSlider.value = Global.sound_volume
 
 func _on_button_toggled(toggled_on: bool) -> void:
 	if toggled_on == true:
