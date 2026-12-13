@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ddpfvyh42qrk5"]
 
-[ext_resource type="Script" uid="uid://dbrslwfyirs0l" path="res://scenes/credits.gd" id="1_c6kru"]
+[ext_resource type="Script" uid="uid://dbrslwfyirs0l" path="res://scripts/credits.gd" id="1_c6kru"]
 [ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="2_qbfqv"]
 [ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Intro.mp3" id="3_qbfqv"]
 [ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="9_f3h2w"]

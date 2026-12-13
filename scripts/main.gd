@@ -100,6 +100,8 @@ func _ready() -> void:
 	$AnimationPlayer.play("transition")
 	await $AnimationPlayer.animation_finished
 	$CanvasLayer/Transition.hide()
+	
+	answerBox.grab_focus()
 
 	
 # Type 1 Question (additon or substraction between two integers)
@@ -274,9 +276,9 @@ func _on_chances_chance_number_chosen() -> void:
 			answer = previousAnswer
 			question = previousQuestion
 			questionBox.text = question
-			print("--------")
-			print("Q: ", question)
-			print("A: ", answer)
+			#print("--------")
+			#print("Q: ", question)
+			#print("A: ", answer)
 			amnesiaNumber += 1
 			nameAndCompletion.text = "Name: " + Global.player_name + "\n " + str(Global.answered_questions) + "/" + str(Global.assigned_questions + amnesiaNumber)
 			

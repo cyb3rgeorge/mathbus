@@ -2,12 +2,7 @@ extends Node
 
 var player_name: String = ""
 var game_scene = preload("res://scenes/main.tscn")
-<<<<<<< HEAD
-#var sound_volume: float = 100.0
 var sound_volume: float = 80.0
-=======
-var sound_volume: float = 100.0
->>>>>>> ea20dba708e2c179ca565b72b678c46e5d9f8a8e
 
 # Totals 
 
@@ -42,7 +37,7 @@ var assigned_questions_2: int
 var assigned_questions_3: int
 
 
-var day: int = 5
+var day: int = 1
 
 
 func resets():
