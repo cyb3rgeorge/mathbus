@@ -8,6 +8,7 @@ var latest_char: int
 @onready var game_scene = preload("res://scenes/main.tscn")
 var score: float = float(Global.correct)/float(Global.assigned_questions)
 var overall_score: float = float(Global.total_correct)/float(Global.total_assigned_questions)
+var grade: String
 
 
 func _ready() -> void:
@@ -27,35 +28,26 @@ func _ready() -> void:
 	if Global.answered_questions == 0:
 		await show_text($Dialogue, """Today, you didn't do any homework! You get scolded... """, 12.0)
 		await get_tree().create_timer(1.0).timeout
-		if Global.day > 5: 
-			await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
-		else:
-			await show_text($Dialogue, """TOMORROW'S HOMEWORK +""" + str(Global.incorrect), 12.0)
+		_homework()
 	else: 
 		await show_text($Dialogue, """Today, you did your math homework... """, 12.0)
 		await get_tree().create_timer(1.0).timeout
 		if score < 0.3:
 			await show_text($Dialogue, "TERRIBLE!!! You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect!", 12.0)
 			await get_tree().create_timer(1.0).timeout
-			if Global.day > 5: 
-				await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
-			else:
-				await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+			_homework()
 		elif score < 0.6:
 			await show_text($Dialogue, "MEDIOCRE. You got " + str(Global.correct) + " correct and " + str(Global.incorrect) + " incorrect.", 12.0)
 			await get_tree().create_timer(1.0).timeout
-			if Global.day > 5: 
-				await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
-			else:
-				await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+			_homework()
 		elif score < 0.8:
 			await show_text($Dialogue, "GOOD. You got " + str(Global.correct) + " correct and only " + str(Global.incorrect) + " incorrect!", 12.0)
 			await get_tree().create_timer(1.0).timeout
-			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+			_homework()
 		elif score < 1.0:
 			await show_text($Dialogue, "AWESOME! You got " + str(Global.correct) + " correct and only " + str(Global.incorrect) + " incorrect!", 12.0)
 			await get_tree().create_timer(1.0).timeout
-			await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+			_homework()
 		else:
 			await show_text($Dialogue, "WOWZERS! You have a perfect score!", 12.0)
 	
@@ -75,17 +67,16 @@ func _ready() -> void:
 		$Summary.show()
 		$Grade.show()
 		$Transition.hide()
-		var grade: String
-		if score > 0.90:
+		if score >= 0.90:
 			grade = "A"
 			$GoodEndingMusic.play()
-		elif score > 0.80:
+		elif score >= 0.80:
 			grade = "B"
 			$GoodEndingMusic.play()
-		elif score > 0.70:
+		elif score >= 0.70:
 			grade = "C"
 			$GoodEndingMusic.play()
-		elif score > 0.60:
+		elif score >= 0.60:
 			grade = "D"
 			$GoodEndingMusic.play()
 		else:
@@ -110,6 +101,21 @@ func _ready() -> void:
 		Global.resets()
 	
 
+func _homework():
+	if Global.day > 5:
+		if grade == "F":
+			await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
+		elif Global.incorrect == 0:
+			await show_text($Dialogue, """You've no homework for the weekend...""", 12.0)
+			await get_tree().create_timer(1.0).timeout
+			await show_text($Dialogue, """Have fun!""", 12.0)
+		else: 
+			await show_text($Dialogue, """You've not much homework for the weekend...""", 12.0)
+			await get_tree().create_timer(1.0).timeout
+			await show_text($Dialogue, """Time to pass it over to future me!""", 12.0)
+	else:
+		await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+		
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):

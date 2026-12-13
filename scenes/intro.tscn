@@ -7,7 +7,7 @@
 [ext_resource type="StyleBox" uid="uid://iaxwf6lddcbq" path="res://resources/input.tres" id="3_y6ycx"]
 [ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="4_y6ycx"]
 [ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="5_dpxxx"]
-[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Intro.mp3" id="8_bu1yb"]
+[ext_resource type="AudioStream" uid="uid://utguo7mh51w3" path="res://media/music/LevelUp.mp3" id="8_bu1yb"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u52xd"]
 

@@ -130,9 +130,9 @@ func _generate_question_1():
 		question =  str(n1) + " " + operation + " " + str(n2)
 	
 	questionBox.text = question
-	print("--------")
-	print("Q: ", question)
-	print("A: ", answer)
+	#print("--------")
+	#print("Q: ", question)
+	#print("A: ", answer)
 	
 	Global.generate_questions_1 -= 1
 	
@@ -156,9 +156,9 @@ func _generate_question_2():
 		question =  str(n1) + " " + operation + " " + str(n2)
 
 	questionBox.text = question
-	print("--------")
-	print("Q: ", question)
-	print("A: ", answer)
+	#print("--------")
+	#print("Q: ", question)
+	#print("A: ", answer)
 	
 	Global.generate_questions_2 -= 1
 	
@@ -184,9 +184,9 @@ func _generate_question_3():
 		else:
 			question =  str(numerator) + " " + operation + " " + str(denominator)
 		questionBox.text = question
-		print("--------")
-		print("Q: ", question)
-		print("A: ", answer)
+		#print("--------")
+		#print("Q: ", question)
+		#print("A: ", answer)
 	else:
 		#print("--------")
 		#print("Q: ", question)
@@ -252,11 +252,11 @@ func _correct():
 	# Calculate number of correct questions
 	Global.correct = Global.correct_questions_1 + Global.correct_questions_2 + Global.correct_questions_3
 	
-	print("CORRECT! " + str(Global.correct) + "/" +str(Global.correct+Global.incorrect))
+	#print("CORRECT! " + str(Global.correct) + "/" +str(Global.correct+Global.incorrect))
 	answerBox.clear()
 	
 func _incorrect():
-	print("INCORRECT! " + str(Global.correct) + "/" +str(Global.correct+Global.incorrect))
+	#print("INCORRECT! " + str(Global.correct) + "/" +str(Global.correct+Global.incorrect))
 	answerBox.clear()
 
 
@@ -339,9 +339,9 @@ func _day_complete():
 	Global.total_incorrect += Global.incorrect
 	Global.total_assigned_questions += Global.assigned_questions
 	
-	print("DAY COMPLETE")
-	print(Global.correct)
-	print(Global.incorrect)
+	#print("DAY COMPLETE")
+	#print(Global.correct)
+	#print(Global.incorrect)
 	Global.day += 1
 	$CanvasLayer/Transition.show()
 	$AnimationPlayer.play("transition_out")
