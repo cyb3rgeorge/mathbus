@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbrslwfyirs0l" path="res://scripts/credits.gd" id="1_c6kru"]
 [ext_resource type="FontFile" uid="uid://cnbobcwbangqg" path="res://fonts/swanky_and_moo_moo/SwankyandMooMoo-Regular.ttf" id="2_qbfqv"]
-[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Intro.mp3" id="3_qbfqv"]
+[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Morning.mp3" id="3_qbfqv"]
 [ext_resource type="StyleBox" uid="uid://bjv4nxo5s8yrj" path="res://resources/button.tres" id="9_f3h2w"]
 [ext_resource type="StyleBox" uid="uid://cx3og2m4pq56i" path="res://resources/pressed.tres" id="10_e4uir"]
 [ext_resource type="StyleBox" uid="uid://dw1k381knjoh1" path="res://resources/hover.tres" id="11_g801i"]
@@ -106,6 +106,8 @@ theme_override_fonts/font = ExtResource("2_qbfqv")
 theme_override_font_sizes/font_size = 50
 text = "By George (github.com/cyb3rgeorge) 
 and Xin Bing (github.com/xinbinglim)
+Music by Kevin MacLeod
+Sounds by CreatorAssets & Pixabay
 
 
 "

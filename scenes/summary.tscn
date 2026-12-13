@@ -7,9 +7,9 @@
 [ext_resource type="FontFile" uid="uid://duya1at4e3dqk" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Medium.ttf" id="4_eu5h2"]
 [ext_resource type="FontFile" uid="uid://daqo3fkimfosi" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Regular.ttf" id="5_v5d4c"]
 [ext_resource type="FontFile" uid="uid://c37gjj78emep2" path="res://fonts/atkinson_hyperlegible_next/static/AtkinsonHyperlegibleNext-Bold.ttf" id="6_mesgp"]
-[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Intro.mp3" id="7_mesgp"]
-[ext_resource type="AudioStream" uid="uid://dr2qurqvuvbju" path="res://media/music/GoodEnding.mp3" id="8_72dwl"]
-[ext_resource type="AudioStream" uid="uid://decerqgiuhk3h" path="res://media/music/BadEnding.mp3" id="9_72dwl"]
+[ext_resource type="AudioStream" uid="uid://c30jsn8w8sp34" path="res://media/music/Morning.mp3" id="7_mesgp"]
+[ext_resource type="AudioStream" uid="uid://dr2qurqvuvbju" path="res://media/music/IslandMeetAndGreet.mp3" id="8_72dwl"]
+[ext_resource type="AudioStream" uid="uid://decerqgiuhk3h" path="res://media/music/StayTheCourse.mp3" id="9_72dwl"]
 
 [sub_resource type="Animation" id="Animation_y6ycx"]
 length = 0.001
