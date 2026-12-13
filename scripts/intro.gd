@@ -34,8 +34,6 @@ func _ready() -> void:
 	await get_tree().create_timer(2.0).timeout
 	await show_text($Dialogue, """...on the BUS??!!?""", 12.0)
 	await get_tree().create_timer(2.0).timeout
-	await show_text($Dialogue, """even worse. . . i have to do it on the BUS""", 12.0)
-	await get_tree().create_timer(2.0).timeout
 	$Transition.show()
 	$AnimationPlayer.play("transition_out")
 	await $AnimationPlayer.animation_finished
