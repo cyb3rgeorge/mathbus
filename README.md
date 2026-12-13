@@ -6,7 +6,7 @@ I need to go on a bus right now… I NEED TO DO THE MATH ON BUS!!
 Solve arithmetic with absurd levels of shaking (aka on the bus) and loud music (optional).\
 Gamble your time allocation of 60 seconds for 10 questions (or more) with roulette!
 
-Play now in [itch.io](https://xinbinglim.itch.io/math-bus)! 
+Play now on [itch.io](https://xinbinglim.itch.io/math-bus)! 
 
 # Screenshots
 ![Question screen](screenshots/question.png)
