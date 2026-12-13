@@ -12,6 +12,17 @@ var grade: String
 
 
 func _ready() -> void:
+	if score >= 0.90:
+		grade = "A"
+	elif score >= 0.80:
+		grade = "B"
+	elif score >= 0.70:
+		grade = "C"
+	elif score >= 0.60:
+		grade = "D"
+	else:
+		grade = "F"
+		
 	#print(Global.sound_volume)
 	$TypeSound.volume_linear = Global.sound_volume / 100.0
 	$SummaryMusic.volume_linear = Global.sound_volume / 100.0
@@ -50,14 +61,29 @@ func _ready() -> void:
 			_homework()
 		else:
 			await show_text($Dialogue, "WOWZERS! You have a perfect score!", 12.0)
+			_homework()
 	
-	await get_tree().create_timer(2.0).timeout
-	$Transition.show()
-	$AnimationPlayer.play("transition_out")
-	await $AnimationPlayer.animation_finished
 	#print("Day ", Global.day)
 	
+
+func _homework():
 	if Global.day > 5:
+		if grade == "F":
+			await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
+		elif Global.incorrect == 0:
+			await show_text($Dialogue, """You've no homework for the weekend...""", 12.0)
+			await get_tree().create_timer(1.0).timeout
+			await show_text($Dialogue, """Have fun!""", 12.0)
+		else: 
+			await show_text($Dialogue, """You've not much homework for the weekend...""", 12.0)
+			await get_tree().create_timer(1.0).timeout
+			await show_text($Dialogue, """Time to pass it over to future me!""", 12.0)
+			
+		await get_tree().create_timer(2.0).timeout
+		$Transition.show()
+		$AnimationPlayer.play("transition_out")
+		await $AnimationPlayer.animation_finished
+		
 		$SummaryMusic.stop()
 		$Dialogue.hide()
 		$AnimationPlayer.play("transition")
@@ -67,21 +93,10 @@ func _ready() -> void:
 		$Summary.show()
 		$Grade.show()
 		$Transition.hide()
-		if score >= 0.90:
-			grade = "A"
-			$GoodEndingMusic.play()
-		elif score >= 0.80:
-			grade = "B"
-			$GoodEndingMusic.play()
-		elif score >= 0.70:
-			grade = "C"
-			$GoodEndingMusic.play()
-		elif score >= 0.60:
-			grade = "D"
-			$GoodEndingMusic.play()
-		else:
-			grade = "F"
+		if grade == "F":
 			$BadEndingMusic.play()
+		else:
+			$GoodEndingMusic.play()
 			
 		#print(
 			#"//////////\nWEEK END\n//////////",
@@ -97,25 +112,22 @@ func _ready() -> void:
 			"\nGrade: "
 		)
 		$Grade.text = grade
-	else:
-		Global.resets()
-	
-
-func _homework():
-	if Global.day > 5:
-		if grade == "F":
-			await show_text($Dialogue, """You've too much homework for the weekend to have fun...""", 12.0)
-		elif Global.incorrect == 0:
-			await show_text($Dialogue, """You've no homework for the weekend...""", 12.0)
-			await get_tree().create_timer(1.0).timeout
-			await show_text($Dialogue, """Have fun!""", 12.0)
-		else: 
-			await show_text($Dialogue, """You've not much homework for the weekend...""", 12.0)
-			await get_tree().create_timer(1.0).timeout
-			await show_text($Dialogue, """Time to pass it over to future me!""", 12.0)
-	else:
+	elif score != 1.0:
 		await show_text($Dialogue, """CORRECTIONS +""" + str(Global.incorrect), 12.0)
+		await get_tree().create_timer(2.0).timeout
+		$Transition.show()
+		$AnimationPlayer.play("transition_out")
+		await $AnimationPlayer.animation_finished
+		Global.resets()
+	else:
+		await get_tree().create_timer(2.0).timeout
+		$Transition.show()
+		$AnimationPlayer.play("transition_out")
+		await $AnimationPlayer.animation_finished
+		Global.resets()
 		
+	
+	
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept"):
