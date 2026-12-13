@@ -8,6 +8,11 @@ Gamble your time allocation of 60 seconds for 10 questions (or more) with roulet
 
 Play now in [itch.io](https://xinbinglim.itch.io/math-bus)! 
 
+# Screenshots
+![Question screen](screenshots/question.png)
+![Chance roulette](screenshots/chanceRoulette.png)
+![Summary](screenshots/summary.png)
+
 # Attribution 
 By [George](https://github.com/cyb3rgeorge) and [Xin Bing](https://github.com/xinbinglim).
 
