@@ -1,7 +1,7 @@
 # Math Bus
 > It’s Monday… I need to go to school… \
 WAIT, MATH HOMEWORK!??? I totally forgot to do it!\
-I need to go on a bus right now… I NEED TO DO THE MATH ON BUS!!
+I need to go on the bus right now… I NEED TO DO MATH ON THE BUS!!
 
 Solve arithmetic with absurd levels of shaking (aka on the bus) and loud music (optional).\
 Gamble your time allocation of 60 seconds for 10 questions (or more) with roulette!
